@@ -50,6 +50,20 @@ Add `https://ai-rete-rag.com/mcp/auth` as a custom connector and approve the
 prompt. Connections are listed under **Settings → Connected apps**, and
 disconnecting one takes effect immediately.
 
+## Claude plugins
+
+This repo is also a Claude Code plugin marketplace. Each plugin bundles a skill
+and connects the hosted server above (`/mcp/auth`, sign in once).
+
+```
+/plugin marketplace add zaharajabeen13-create/ai-rete-rag-mcp
+/plugin install wcag-audit-rete@ai-rete-rag
+```
+
+| Plugin | What it does |
+|---|---|
+| [`wcag-audit-rete`](plugins/wcag-audit-rete) | Audits web pages and their audio/video against all WCAG 2.2 success criteria; the rule engine issues every pass/fail |
+
 ## Install
 
 No install needed with [uv](https://docs.astral.sh/uv/) — `uvx ai-rete-rag-mcp`
