@@ -64,6 +64,10 @@ and connects the hosted server above (`/mcp/auth`, sign in once).
 |---|---|
 | [`wcag-audit-rete`](plugins/wcag-audit-rete) | Audits web pages and their audio/video against all WCAG 2.2 success criteria; the rule engine issues every pass/fail |
 
+[`directory/wcag-audit-rete`](directory/wcag-audit-rete) is the same audit
+without helper scripts, as submitted to the Claude directory. It is generated
+from the plugin's source; don't edit it by hand.
+
 ## Install
 
 No install needed with [uv](https://docs.astral.sh/uv/) — `uvx ai-rete-rag-mcp`

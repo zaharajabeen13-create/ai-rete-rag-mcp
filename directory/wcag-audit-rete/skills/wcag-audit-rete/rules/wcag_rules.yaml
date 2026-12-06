@@ -1,0 +1,1199 @@
+# WCAG 2.2 rule set for the ai-rete-rag domain `wcag` (generated; do not edit by hand).
+- name: Fail SC 1.1.1 Non-text content (images_missing_alt)
+  salience: 30
+  citation: 'SC 1.1.1 Non-text content (Level A): applies when the audit targets Level A or higher. Every informative image must have a text alternative, so images_missing_alt must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: images_missing_alt, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_1_1
+    reason: 'SC 1.1.1 Non-text content (Level A) fails: images_missing_alt > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.1.1 Non-text content (alt_text_not_meaningful)
+  salience: 30
+  citation: 'SC 1.1.1 Non-text content (Level A): applies when the audit targets Level A or higher. Text alternatives must convey the image''s purpose, and decorative images must use empty alt, so alt_text_not_meaningful must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: alt_text_not_meaningful, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_1_1
+    reason: 'SC 1.1.1 Non-text content (Level A) fails: alt_text_not_meaningful > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.2.1 Audio-only (prerecorded) (audio_only_without_transcript)
+  salience: 30
+  citation: 'SC 1.2.1 Audio-only (prerecorded) (Level A): applies when the audit targets Level A or higher. Every prerecorded audio-only file must have a transcript, so audio_only_without_transcript must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: audio_only_without_transcript, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_2_1
+    reason: 'SC 1.2.1 Audio-only (prerecorded) (Level A) fails: audio_only_without_transcript > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.2.1 Video-only (prerecorded) (video_only_without_alternative)
+  salience: 30
+  citation: 'SC 1.2.1 Video-only (prerecorded) (Level A): applies when the audit targets Level A or higher. Every prerecorded video-only file (no soundtrack) must have a text or audio alternative, so video_only_without_alternative must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: video_only_without_alternative, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_2_1
+    reason: 'SC 1.2.1 Video-only (prerecorded) (Level A) fails: video_only_without_alternative > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.2.2 Captions (prerecorded) (prerecorded_video_without_captions)
+  salience: 30
+  citation: 'SC 1.2.2 Captions (prerecorded) (Level A): applies when the audit targets Level A or higher. Every prerecorded video with sound must have synchronized captions, so prerecorded_video_without_captions must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: prerecorded_video_without_captions, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_2_2
+    reason: 'SC 1.2.2 Captions (prerecorded) (Level A) fails: prerecorded_video_without_captions > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.2.3 Audio description or media alternative (prerecorded) (prerecorded_video_without_ad_or_alternative)
+  salience: 30
+  citation: 'SC 1.2.3 Audio description or media alternative (prerecorded) (Level A): applies when the audit targets Level A or higher. Every prerecorded video must have audio description or a full text media alternative, so prerecorded_video_without_ad_or_alternative must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: prerecorded_video_without_ad_or_alternative, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_2_3
+    reason: 'SC 1.2.3 Audio description or media alternative (prerecorded) (Level A) fails: prerecorded_video_without_ad_or_alternative > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.3.1 Info and relationships (form_fields_without_label)
+  salience: 30
+  citation: 'SC 1.3.1 Info and relationships (Level A): applies when the audit targets Level A or higher. Every form field must have a programmatically associated label, so form_fields_without_label must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: form_fields_without_label, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_3_1
+    reason: 'SC 1.3.1 Info and relationships (Level A) fails: form_fields_without_label > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.3.1 Info and relationships (structure_not_programmatic)
+  salience: 30
+  citation: 'SC 1.3.1 Info and relationships (Level A): applies when the audit targets Level A or higher. Headings, lists, tables and groups that look structured must be marked up as such, so structure_not_programmatic must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: structure_not_programmatic, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_3_1
+    reason: 'SC 1.3.1 Info and relationships (Level A) fails: structure_not_programmatic > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.3.2 Meaningful sequence (reading_order_failures)
+  salience: 30
+  citation: 'SC 1.3.2 Meaningful sequence (Level A): applies when the audit targets Level A or higher. The reading order in the code must keep the content''s meaning, so reading_order_failures must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: reading_order_failures, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_3_2
+    reason: 'SC 1.3.2 Meaningful sequence (Level A) fails: reading_order_failures > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.3.3 Sensory characteristics (sensory_only_instructions)
+  salience: 30
+  citation: 'SC 1.3.3 Sensory characteristics (Level A): applies when the audit targets Level A or higher. Instructions must not rely only on shape, color, size, location or sound, so sensory_only_instructions must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: sensory_only_instructions, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_3_3
+    reason: 'SC 1.3.3 Sensory characteristics (Level A) fails: sensory_only_instructions > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.4.1 Use of color (color_only_indicators)
+  salience: 30
+  citation: 'SC 1.4.1 Use of color (Level A): applies when the audit targets Level A or higher. Information must not be conveyed by color alone, so color_only_indicators must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: color_only_indicators, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_1
+    reason: 'SC 1.4.1 Use of color (Level A) fails: color_only_indicators > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.4.2 Audio control (autoplay_audio_without_control)
+  salience: 30
+  citation: 'SC 1.4.2 Audio control (Level A): applies when the audit targets Level A or higher. Audio that plays automatically for more than 3 seconds must be pausable or have independent volume control, so autoplay_audio_without_control must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: autoplay_audio_without_control, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_2
+    reason: 'SC 1.4.2 Audio control (Level A) fails: autoplay_audio_without_control > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.1.1 Keyboard (keyboard_inaccessible_controls)
+  salience: 30
+  citation: 'SC 2.1.1 Keyboard (Level A): applies when the audit targets Level A or higher. All functionality must be operable by keyboard, so keyboard_inaccessible_controls must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: keyboard_inaccessible_controls, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_1_1
+    reason: 'SC 2.1.1 Keyboard (Level A) fails: keyboard_inaccessible_controls > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.1.2 No keyboard trap (keyboard_traps)
+  salience: 30
+  citation: 'SC 2.1.2 No keyboard trap (Level A): applies when the audit targets Level A or higher. Keyboard focus must never be trapped in a component, so keyboard_traps must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: keyboard_traps, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_1_2
+    reason: 'SC 2.1.2 No keyboard trap (Level A) fails: keyboard_traps > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.1.4 Character key shortcuts (single_key_shortcuts_without_control)
+  salience: 30
+  citation: 'SC 2.1.4 Character key shortcuts (Level A): applies when the audit targets Level A or higher. Single-character keyboard shortcuts must be possible to turn off, remap, or limit to focus, so single_key_shortcuts_without_control must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: single_key_shortcuts_without_control, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_1_4
+    reason: 'SC 2.1.4 Character key shortcuts (Level A) fails: single_key_shortcuts_without_control > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.2.1 Timing adjustable (time_limits_without_control)
+  salience: 30
+  citation: 'SC 2.2.1 Timing adjustable (Level A): applies when the audit targets Level A or higher. Time limits must be possible to turn off, adjust or extend, so time_limits_without_control must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: time_limits_without_control, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_2_1
+    reason: 'SC 2.2.1 Timing adjustable (Level A) fails: time_limits_without_control > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.2.2 Pause, stop, hide (auto_moving_content_without_pause)
+  salience: 30
+  citation: 'SC 2.2.2 Pause, stop, hide (Level A): applies when the audit targets Level A or higher. Moving, blinking or auto-updating content lasting over 5 seconds must be pausable, so auto_moving_content_without_pause must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: auto_moving_content_without_pause, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_2_2
+    reason: 'SC 2.2.2 Pause, stop, hide (Level A) fails: auto_moving_content_without_pause > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.3.1 Three flashes or below threshold (flashing_content_over_threshold)
+  salience: 30
+  citation: 'SC 2.3.1 Three flashes or below threshold (Level A): applies when the audit targets Level A or higher. Nothing may flash more than three times per second above the flash thresholds, so flashing_content_over_threshold must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: flashing_content_over_threshold, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_3_1
+    reason: 'SC 2.3.1 Three flashes or below threshold (Level A) fails: flashing_content_over_threshold > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.4.1 Bypass blocks (missing_bypass_mechanism)
+  salience: 30
+  citation: 'SC 2.4.1 Bypass blocks (Level A): applies when the audit targets Level A or higher. Pages must offer a way to skip repeated blocks (skip link or landmarks), so missing_bypass_mechanism must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: missing_bypass_mechanism, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_1
+    reason: 'SC 2.4.1 Bypass blocks (Level A) fails: missing_bypass_mechanism > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.4.2 Page titled (page_missing_title)
+  salience: 30
+  citation: 'SC 2.4.2 Page titled (Level A): applies when the audit targets Level A or higher. Every page must have a descriptive title, so page_missing_title must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: page_missing_title, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_2
+    reason: 'SC 2.4.2 Page titled (Level A) fails: page_missing_title > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.4.3 Focus order (focus_order_failures)
+  salience: 30
+  citation: 'SC 2.4.3 Focus order (Level A): applies when the audit targets Level A or higher. Keyboard focus must move in an order that keeps meaning and operability, so focus_order_failures must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: focus_order_failures, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_3
+    reason: 'SC 2.4.3 Focus order (Level A) fails: focus_order_failures > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.4.4 Link purpose (in context) (links_without_accessible_name)
+  salience: 30
+  citation: 'SC 2.4.4 Link purpose (in context) (Level A): applies when the audit targets Level A or higher. Every link must have an accessible name describing its purpose, so links_without_accessible_name must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: links_without_accessible_name, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_4
+    reason: 'SC 2.4.4 Link purpose (in context) (Level A) fails: links_without_accessible_name > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.5.1 Pointer gestures (path_gestures_without_alternative)
+  salience: 30
+  citation: 'SC 2.5.1 Pointer gestures (Level A): applies when the audit targets Level A or higher. Multipoint or path-based gestures must have a single-pointer alternative, so path_gestures_without_alternative must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: path_gestures_without_alternative, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_5_1
+    reason: 'SC 2.5.1 Pointer gestures (Level A) fails: path_gestures_without_alternative > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.5.2 Pointer cancellation (down_event_activation)
+  salience: 30
+  citation: 'SC 2.5.2 Pointer cancellation (Level A): applies when the audit targets Level A or higher. Single-pointer actions must not complete on the down-event without a way to abort or undo, so down_event_activation must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: down_event_activation, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_5_2
+    reason: 'SC 2.5.2 Pointer cancellation (Level A) fails: down_event_activation > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.5.3 Label in name (label_not_in_accessible_name)
+  salience: 30
+  citation: 'SC 2.5.3 Label in name (Level A): applies when the audit targets Level A or higher. A control''s accessible name must contain its visible label text, so label_not_in_accessible_name must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: label_not_in_accessible_name, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_5_3
+    reason: 'SC 2.5.3 Label in name (Level A) fails: label_not_in_accessible_name > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.5.4 Motion actuation (motion_actuation_without_alternative)
+  salience: 30
+  citation: 'SC 2.5.4 Motion actuation (Level A): applies when the audit targets Level A or higher. Functions triggered by device motion must have a UI alternative and be possible to disable, so motion_actuation_without_alternative must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: motion_actuation_without_alternative, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_5_4
+    reason: 'SC 2.5.4 Motion actuation (Level A) fails: motion_actuation_without_alternative > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 3.1.1 Language of page (page_missing_lang)
+  salience: 30
+  citation: 'SC 3.1.1 Language of page (Level A): applies when the audit targets Level A or higher. Every page must declare its default human language, so page_missing_lang must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: page_missing_lang, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_1_1
+    reason: 'SC 3.1.1 Language of page (Level A) fails: page_missing_lang > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 3.2.1 On focus (context_change_on_focus)
+  salience: 30
+  citation: 'SC 3.2.1 On focus (Level A): applies when the audit targets Level A or higher. Receiving focus must not change the context, so context_change_on_focus must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: context_change_on_focus, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_2_1
+    reason: 'SC 3.2.1 On focus (Level A) fails: context_change_on_focus > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 3.2.2 On input (context_change_on_input)
+  salience: 30
+  citation: 'SC 3.2.2 On input (Level A): applies when the audit targets Level A or higher. Changing a setting must not change the context unless the user was told beforehand, so context_change_on_input must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: context_change_on_input, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_2_2
+    reason: 'SC 3.2.2 On input (Level A) fails: context_change_on_input > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 3.2.6 Consistent help (inconsistent_help_location)
+  salience: 30
+  citation: 'SC 3.2.6 Consistent help (Level A): applies when the audit targets Level A or higher. Help mechanisms repeated across pages must appear in the same relative order, so inconsistent_help_location must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: inconsistent_help_location, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_2_6
+    reason: 'SC 3.2.6 Consistent help (Level A) fails: inconsistent_help_location > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 3.3.1 Error identification (errors_not_identified_in_text)
+  salience: 30
+  citation: 'SC 3.3.1 Error identification (Level A): applies when the audit targets Level A or higher. Detected input errors must be identified and described to the user in text, so errors_not_identified_in_text must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: errors_not_identified_in_text, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_3_1
+    reason: 'SC 3.3.1 Error identification (Level A) fails: errors_not_identified_in_text > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 3.3.2 Labels or instructions (inputs_without_instructions)
+  salience: 30
+  citation: 'SC 3.3.2 Labels or instructions (Level A): applies when the audit targets Level A or higher. Inputs must have labels or instructions, including required formats, so inputs_without_instructions must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: inputs_without_instructions, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_3_2
+    reason: 'SC 3.3.2 Labels or instructions (Level A) fails: inputs_without_instructions > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 3.3.7 Redundant entry (redundant_entry_required)
+  salience: 30
+  citation: 'SC 3.3.7 Redundant entry (Level A): applies when the audit targets Level A or higher. Information already entered in the same process must be auto-filled or selectable, so redundant_entry_required must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: redundant_entry_required, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_3_7
+    reason: 'SC 3.3.7 Redundant entry (Level A) fails: redundant_entry_required > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 4.1.2 Name, role, value (controls_without_accessible_name)
+  salience: 30
+  citation: 'SC 4.1.2 Name, role, value (Level A): applies when the audit targets Level A or higher. Every interactive control must expose an accessible name and role, so controls_without_accessible_name must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: controls_without_accessible_name, op: '>', value: 0}
+  action:
+    verdict: FAIL_4_1_2
+    reason: 'SC 4.1.2 Name, role, value (Level A) fails: controls_without_accessible_name > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 4.1.2 Name, role, value (custom_control_state_not_exposed)
+  salience: 30
+  citation: 'SC 4.1.2 Name, role, value (Level A): applies when the audit targets Level A or higher. Custom controls must expose their states and values (expanded, selected, checked) to assistive technology, so custom_control_state_not_exposed must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: custom_control_state_not_exposed, op: '>', value: 0}
+  action:
+    verdict: FAIL_4_1_2
+    reason: 'SC 4.1.2 Name, role, value (Level A) fails: custom_control_state_not_exposed > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 1.2.4 Captions (live) (live_video_without_captions)
+  salience: 25
+  citation: 'SC 1.2.4 Captions (live) (Level AA): applies when the audit targets Level AA or higher. Every live video with audio must have real-time captions, so live_video_without_captions must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: live_video_without_captions, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_2_4
+    reason: 'SC 1.2.4 Captions (live) (Level AA) fails: live_video_without_captions > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.2.5 Audio description (prerecorded) (prerecorded_video_without_audio_description)
+  salience: 25
+  citation: 'SC 1.2.5 Audio description (prerecorded) (Level AA): applies when the audit targets Level AA or higher. Every prerecorded video must have audio description of important visual content, so prerecorded_video_without_audio_description must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: prerecorded_video_without_audio_description, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_2_5
+    reason: 'SC 1.2.5 Audio description (prerecorded) (Level AA) fails: prerecorded_video_without_audio_description > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.3.4 Orientation (orientation_locked)
+  salience: 25
+  citation: 'SC 1.3.4 Orientation (Level AA): applies when the audit targets Level AA or higher. Content must not be locked to portrait or landscape unless essential, so orientation_locked must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: orientation_locked, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_3_4
+    reason: 'SC 1.3.4 Orientation (Level AA) fails: orientation_locked > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.3.5 Identify input purpose (inputs_missing_autocomplete)
+  salience: 25
+  citation: 'SC 1.3.5 Identify input purpose (Level AA): applies when the audit targets Level AA or higher. Inputs that collect the user''s own personal data must declare their purpose (autocomplete), so inputs_missing_autocomplete must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: inputs_missing_autocomplete, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_3_5
+    reason: 'SC 1.3.5 Identify input purpose (Level AA) fails: inputs_missing_autocomplete > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.4.3 Contrast (minimum) (text_contrast_failures)
+  salience: 25
+  citation: 'SC 1.4.3 Contrast (minimum) (Level AA): applies when the audit targets Level AA or higher. Text must have a contrast ratio of at least 4.5:1 (3:1 for large text), so text_contrast_failures must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: text_contrast_failures, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_3
+    reason: 'SC 1.4.3 Contrast (minimum) (Level AA) fails: text_contrast_failures > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.4.4 Resize text (viewport_zoom_disabled)
+  salience: 25
+  citation: 'SC 1.4.4 Resize text (Level AA): applies when the audit targets Level AA or higher. Users must be able to zoom text to 200 percent, so viewport_zoom_disabled must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: viewport_zoom_disabled, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_4
+    reason: 'SC 1.4.4 Resize text (Level AA) fails: viewport_zoom_disabled > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.4.5 Images of text (images_of_text)
+  salience: 25
+  citation: 'SC 1.4.5 Images of text (Level AA): applies when the audit targets Level AA or higher. Text must be real text, not images of text, unless customizable or essential, so images_of_text must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: images_of_text, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_5
+    reason: 'SC 1.4.5 Images of text (Level AA) fails: images_of_text > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.4.10 Reflow (reflow_failures)
+  salience: 25
+  citation: 'SC 1.4.10 Reflow (Level AA): applies when the audit targets Level AA or higher. Content must reflow at 320 CSS pixels wide without two-dimensional scrolling, so reflow_failures must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: reflow_failures, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_10
+    reason: 'SC 1.4.10 Reflow (Level AA) fails: reflow_failures > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.4.11 Non-text contrast (non_text_contrast_failures)
+  salience: 25
+  citation: 'SC 1.4.11 Non-text contrast (Level AA): applies when the audit targets Level AA or higher. UI components and meaningful graphics must have at least 3:1 contrast, so non_text_contrast_failures must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: non_text_contrast_failures, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_11
+    reason: 'SC 1.4.11 Non-text contrast (Level AA) fails: non_text_contrast_failures > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.4.12 Text spacing (text_spacing_failures)
+  salience: 25
+  citation: 'SC 1.4.12 Text spacing (Level AA): applies when the audit targets Level AA or higher. No content may be lost when users increase line, paragraph, letter and word spacing, so text_spacing_failures must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: text_spacing_failures, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_12
+    reason: 'SC 1.4.12 Text spacing (Level AA) fails: text_spacing_failures > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.4.13 Content on hover or focus (hover_content_failures)
+  salience: 25
+  citation: 'SC 1.4.13 Content on hover or focus (Level AA): applies when the audit targets Level AA or higher. Content shown on hover or focus must be dismissible, hoverable and persistent, so hover_content_failures must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: hover_content_failures, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_13
+    reason: 'SC 1.4.13 Content on hover or focus (Level AA) fails: hover_content_failures > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 2.4.5 Multiple ways (missing_multiple_ways)
+  salience: 25
+  citation: 'SC 2.4.5 Multiple ways (Level AA): applies when the audit targets Level AA or higher. There must be more than one way to find a page within the site, so missing_multiple_ways must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: missing_multiple_ways, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_5
+    reason: 'SC 2.4.5 Multiple ways (Level AA) fails: missing_multiple_ways > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 2.4.6 Headings and labels (empty_headings)
+  salience: 25
+  citation: 'SC 2.4.6 Headings and labels (Level AA): applies when the audit targets Level AA or higher. Headings must describe their topic and must not be empty, so empty_headings must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: empty_headings, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_6
+    reason: 'SC 2.4.6 Headings and labels (Level AA) fails: empty_headings > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 2.4.6 Headings and labels (headings_labels_not_descriptive)
+  salience: 25
+  citation: 'SC 2.4.6 Headings and labels (Level AA): applies when the audit targets Level AA or higher. Headings and labels must describe their topic or purpose, so headings_labels_not_descriptive must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: headings_labels_not_descriptive, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_6
+    reason: 'SC 2.4.6 Headings and labels (Level AA) fails: headings_labels_not_descriptive > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 2.4.7 Focus visible (focus_not_visible)
+  salience: 25
+  citation: 'SC 2.4.7 Focus visible (Level AA): applies when the audit targets Level AA or higher. Keyboard focus must always be visible, so focus_not_visible must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: focus_not_visible, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_7
+    reason: 'SC 2.4.7 Focus visible (Level AA) fails: focus_not_visible > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 2.4.11 Focus not obscured (minimum) (focus_obscured)
+  salience: 25
+  citation: 'SC 2.4.11 Focus not obscured (minimum) (Level AA): applies when the audit targets Level AA or higher. A focused component must not be entirely hidden by author content, so focus_obscured must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: focus_obscured, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_11
+    reason: 'SC 2.4.11 Focus not obscured (minimum) (Level AA) fails: focus_obscured > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 2.5.7 Dragging movements (drag_without_single_pointer_alternative)
+  salience: 25
+  citation: 'SC 2.5.7 Dragging movements (Level AA): applies when the audit targets Level AA or higher. Dragging actions must have a single-pointer alternative, so drag_without_single_pointer_alternative must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: drag_without_single_pointer_alternative, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_5_7
+    reason: 'SC 2.5.7 Dragging movements (Level AA) fails: drag_without_single_pointer_alternative > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 2.5.8 Target size (minimum) (targets_below_24px)
+  salience: 25
+  citation: 'SC 2.5.8 Target size (minimum) (Level AA): applies when the audit targets Level AA or higher. Pointer targets must be at least 24 by 24 CSS pixels or adequately spaced, so targets_below_24px must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: targets_below_24px, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_5_8
+    reason: 'SC 2.5.8 Target size (minimum) (Level AA) fails: targets_below_24px > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 3.1.2 Language of parts (language_of_parts_missing)
+  salience: 25
+  citation: 'SC 3.1.2 Language of parts (Level AA): applies when the audit targets Level AA or higher. Passages in another language must declare that language, so language_of_parts_missing must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: language_of_parts_missing, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_1_2
+    reason: 'SC 3.1.2 Language of parts (Level AA) fails: language_of_parts_missing > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 3.2.3 Consistent navigation (inconsistent_navigation)
+  salience: 25
+  citation: 'SC 3.2.3 Consistent navigation (Level AA): applies when the audit targets Level AA or higher. Navigation repeated across pages must keep the same relative order, so inconsistent_navigation must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: inconsistent_navigation, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_2_3
+    reason: 'SC 3.2.3 Consistent navigation (Level AA) fails: inconsistent_navigation > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 3.2.4 Consistent identification (inconsistent_identification)
+  salience: 25
+  citation: 'SC 3.2.4 Consistent identification (Level AA): applies when the audit targets Level AA or higher. Components with the same function must be identified consistently, so inconsistent_identification must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: inconsistent_identification, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_2_4
+    reason: 'SC 3.2.4 Consistent identification (Level AA) fails: inconsistent_identification > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 3.3.3 Error suggestion (errors_without_suggestion)
+  salience: 25
+  citation: 'SC 3.3.3 Error suggestion (Level AA): applies when the audit targets Level AA or higher. When an input error is detected and a correction is known, it must be suggested, so errors_without_suggestion must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: errors_without_suggestion, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_3_3
+    reason: 'SC 3.3.3 Error suggestion (Level AA) fails: errors_without_suggestion > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 3.3.4 Error prevention (legal, financial, data) (no_error_prevention_on_commitments)
+  salience: 25
+  citation: 'SC 3.3.4 Error prevention (legal, financial, data) (Level AA): applies when the audit targets Level AA or higher. Legal, financial or data-changing submissions must be reversible, checked or confirmable, so no_error_prevention_on_commitments must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: no_error_prevention_on_commitments, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_3_4
+    reason: 'SC 3.3.4 Error prevention (legal, financial, data) (Level AA) fails: no_error_prevention_on_commitments > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 3.3.8 Accessible authentication (minimum) (auth_cognitive_test_without_alternative)
+  salience: 25
+  citation: 'SC 3.3.8 Accessible authentication (minimum) (Level AA): applies when the audit targets Level AA or higher. Login must not require a cognitive function test without an alternative, so auth_cognitive_test_without_alternative must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: auth_cognitive_test_without_alternative, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_3_8
+    reason: 'SC 3.3.8 Accessible authentication (minimum) (Level AA) fails: auth_cognitive_test_without_alternative > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 4.1.3 Status messages (status_messages_not_announced)
+  salience: 25
+  citation: 'SC 4.1.3 Status messages (Level AA): applies when the audit targets Level AA or higher. Status messages must be announced by assistive technology without moving focus, so status_messages_not_announced must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: status_messages_not_announced, op: '>', value: 0}
+  action:
+    verdict: FAIL_4_1_3
+    reason: 'SC 4.1.3 Status messages (Level AA) fails: status_messages_not_announced > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.2.6 Sign language (prerecorded) (prerecorded_video_without_sign_language)
+  salience: 20
+  citation: 'SC 1.2.6 Sign language (prerecorded) (Level AAA): applies when the audit targets Level AAA or higher. Every prerecorded video with audio must have sign language interpretation, so prerecorded_video_without_sign_language must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: prerecorded_video_without_sign_language, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_2_6
+    reason: 'SC 1.2.6 Sign language (prerecorded) (Level AAA) fails: prerecorded_video_without_sign_language > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 1.2.7 Extended audio description (prerecorded) (extended_audio_description_missing)
+  salience: 20
+  citation: 'SC 1.2.7 Extended audio description (prerecorded) (Level AAA): applies when the audit targets Level AAA or higher. Where pauses are too short for audio description, extended audio description must be provided, so extended_audio_description_missing must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: extended_audio_description_missing, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_2_7
+    reason: 'SC 1.2.7 Extended audio description (prerecorded) (Level AAA) fails: extended_audio_description_missing > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 1.2.8 Media alternative (prerecorded) (prerecorded_video_without_media_alternative)
+  salience: 20
+  citation: 'SC 1.2.8 Media alternative (prerecorded) (Level AAA): applies when the audit targets Level AAA or higher. Every prerecorded video must have a full text media alternative, so prerecorded_video_without_media_alternative must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: prerecorded_video_without_media_alternative, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_2_8
+    reason: 'SC 1.2.8 Media alternative (prerecorded) (Level AAA) fails: prerecorded_video_without_media_alternative > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 1.2.9 Audio-only (live) (live_audio_without_alternative)
+  salience: 20
+  citation: 'SC 1.2.9 Audio-only (live) (Level AAA): applies when the audit targets Level AAA or higher. Every live audio-only stream must have a real-time text alternative, so live_audio_without_alternative must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: live_audio_without_alternative, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_2_9
+    reason: 'SC 1.2.9 Audio-only (live) (Level AAA) fails: live_audio_without_alternative > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 1.3.6 Identify purpose (purpose_not_identified)
+  salience: 20
+  citation: 'SC 1.3.6 Identify purpose (Level AAA): applies when the audit targets Level AAA or higher. The purpose of UI components, icons and regions must be programmatically determinable, so purpose_not_identified must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: purpose_not_identified, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_3_6
+    reason: 'SC 1.3.6 Identify purpose (Level AAA) fails: purpose_not_identified > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 1.4.6 Contrast (enhanced) (enhanced_contrast_failures)
+  salience: 20
+  citation: 'SC 1.4.6 Contrast (enhanced) (Level AAA): applies when the audit targets Level AAA or higher. Text must have a contrast ratio of at least 7:1 (4.5:1 for large text), so enhanced_contrast_failures must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: enhanced_contrast_failures, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_6
+    reason: 'SC 1.4.6 Contrast (enhanced) (Level AAA) fails: enhanced_contrast_failures > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 1.4.7 Low or no background audio (background_audio_too_loud)
+  salience: 20
+  citation: 'SC 1.4.7 Low or no background audio (Level AAA): applies when the audit targets Level AAA or higher. Background sound under prerecorded speech must be at least 20 dB quieter or switchable off, so background_audio_too_loud must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: background_audio_too_loud, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_7
+    reason: 'SC 1.4.7 Low or no background audio (Level AAA) fails: background_audio_too_loud > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 1.4.8 Visual presentation (visual_presentation_failures)
+  salience: 20
+  citation: 'SC 1.4.8 Visual presentation (Level AAA): applies when the audit targets Level AAA or higher. Blocks of text must allow user colors, width up to 80 characters, no justification, 1.5 line spacing and 200 percent resize, so visual_presentation_failures must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: visual_presentation_failures, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_8
+    reason: 'SC 1.4.8 Visual presentation (Level AAA) fails: visual_presentation_failures > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 1.4.9 Images of text (no exception) (images_of_text_any)
+  salience: 20
+  citation: 'SC 1.4.9 Images of text (no exception) (Level AAA): applies when the audit targets Level AAA or higher. Images of text may be used only for decoration or where essential, so images_of_text_any must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: images_of_text_any, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_9
+    reason: 'SC 1.4.9 Images of text (no exception) (Level AAA) fails: images_of_text_any > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.1.3 Keyboard (no exception) (keyboard_no_exception_failures)
+  salience: 20
+  citation: 'SC 2.1.3 Keyboard (no exception) (Level AAA): applies when the audit targets Level AAA or higher. All functionality must be keyboard operable with no exceptions, so keyboard_no_exception_failures must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: keyboard_no_exception_failures, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_1_3
+    reason: 'SC 2.1.3 Keyboard (no exception) (Level AAA) fails: keyboard_no_exception_failures > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.2.3 No timing (time_limits_present)
+  salience: 20
+  citation: 'SC 2.2.3 No timing (Level AAA): applies when the audit targets Level AAA or higher. Timing must not be an essential part of any activity except live events, so time_limits_present must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: time_limits_present, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_2_3
+    reason: 'SC 2.2.3 No timing (Level AAA) fails: time_limits_present > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.2.4 Interruptions (interruptions_not_postponable)
+  salience: 20
+  citation: 'SC 2.2.4 Interruptions (Level AAA): applies when the audit targets Level AAA or higher. Interruptions must be postponable or suppressible except emergencies, so interruptions_not_postponable must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: interruptions_not_postponable, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_2_4
+    reason: 'SC 2.2.4 Interruptions (Level AAA) fails: interruptions_not_postponable > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.2.5 Re-authenticating (data_lost_on_reauthentication)
+  salience: 20
+  citation: 'SC 2.2.5 Re-authenticating (Level AAA): applies when the audit targets Level AAA or higher. After a session expires, users must be able to continue without losing data, so data_lost_on_reauthentication must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: data_lost_on_reauthentication, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_2_5
+    reason: 'SC 2.2.5 Re-authenticating (Level AAA) fails: data_lost_on_reauthentication > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.2.6 Timeouts (timeout_data_loss_not_warned)
+  salience: 20
+  citation: 'SC 2.2.6 Timeouts (Level AAA): applies when the audit targets Level AAA or higher. Users must be warned of inactivity timeouts that cause data loss, so timeout_data_loss_not_warned must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: timeout_data_loss_not_warned, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_2_6
+    reason: 'SC 2.2.6 Timeouts (Level AAA) fails: timeout_data_loss_not_warned > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.3.2 Three flashes (any_flashing_content)
+  salience: 20
+  citation: 'SC 2.3.2 Three flashes (Level AAA): applies when the audit targets Level AAA or higher. Nothing may flash more than three times per second, so any_flashing_content must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: any_flashing_content, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_3_2
+    reason: 'SC 2.3.2 Three flashes (Level AAA) fails: any_flashing_content > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.3.3 Animation from interactions (motion_animation_not_disableable)
+  salience: 20
+  citation: 'SC 2.3.3 Animation from interactions (Level AAA): applies when the audit targets Level AAA or higher. Motion animation triggered by interaction must be possible to disable, so motion_animation_not_disableable must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: motion_animation_not_disableable, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_3_3
+    reason: 'SC 2.3.3 Animation from interactions (Level AAA) fails: motion_animation_not_disableable > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.4.8 Location (location_not_indicated)
+  salience: 20
+  citation: 'SC 2.4.8 Location (Level AAA): applies when the audit targets Level AAA or higher. Users must be told where they are within a set of pages, so location_not_indicated must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: location_not_indicated, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_8
+    reason: 'SC 2.4.8 Location (Level AAA) fails: location_not_indicated > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.4.9 Link purpose (link only) (links_ambiguous_out_of_context)
+  salience: 20
+  citation: 'SC 2.4.9 Link purpose (link only) (Level AAA): applies when the audit targets Level AAA or higher. Each link''s purpose must be clear from its text alone, so links_ambiguous_out_of_context must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: links_ambiguous_out_of_context, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_9
+    reason: 'SC 2.4.9 Link purpose (link only) (Level AAA) fails: links_ambiguous_out_of_context > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.4.10 Section headings (sections_without_headings)
+  salience: 20
+  citation: 'SC 2.4.10 Section headings (Level AAA): applies when the audit targets Level AAA or higher. Content sections must be organized with headings, so sections_without_headings must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: sections_without_headings, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_10
+    reason: 'SC 2.4.10 Section headings (Level AAA) fails: sections_without_headings > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.4.12 Focus not obscured (enhanced) (focus_partially_obscured)
+  salience: 20
+  citation: 'SC 2.4.12 Focus not obscured (enhanced) (Level AAA): applies when the audit targets Level AAA or higher. No part of a focused component may be hidden by author content, so focus_partially_obscured must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: focus_partially_obscured, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_12
+    reason: 'SC 2.4.12 Focus not obscured (enhanced) (Level AAA) fails: focus_partially_obscured > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.4.13 Focus appearance (focus_indicator_too_weak)
+  salience: 20
+  citation: 'SC 2.4.13 Focus appearance (Level AAA): applies when the audit targets Level AAA or higher. Focus indicators must be at least as large as a 2 CSS pixel perimeter with 3:1 change in contrast, so focus_indicator_too_weak must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: focus_indicator_too_weak, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_13
+    reason: 'SC 2.4.13 Focus appearance (Level AAA) fails: focus_indicator_too_weak > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.5.5 Target size (enhanced) (targets_below_44px)
+  salience: 20
+  citation: 'SC 2.5.5 Target size (enhanced) (Level AAA): applies when the audit targets Level AAA or higher. Pointer targets must be at least 44 by 44 CSS pixels, so targets_below_44px must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: targets_below_44px, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_5_5
+    reason: 'SC 2.5.5 Target size (enhanced) (Level AAA) fails: targets_below_44px > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 2.5.6 Concurrent input mechanisms (input_modality_restricted)
+  salience: 20
+  citation: 'SC 2.5.6 Concurrent input mechanisms (Level AAA): applies when the audit targets Level AAA or higher. Content must not restrict use of the input methods available on a platform, so input_modality_restricted must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: input_modality_restricted, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_5_6
+    reason: 'SC 2.5.6 Concurrent input mechanisms (Level AAA) fails: input_modality_restricted > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 3.1.3 Unusual words (unusual_words_undefined)
+  salience: 20
+  citation: 'SC 3.1.3 Unusual words (Level AAA): applies when the audit targets Level AAA or higher. Jargon and idioms must have a way to find their definitions, so unusual_words_undefined must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: unusual_words_undefined, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_1_3
+    reason: 'SC 3.1.3 Unusual words (Level AAA) fails: unusual_words_undefined > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 3.1.4 Abbreviations (abbreviations_unexpanded)
+  salience: 20
+  citation: 'SC 3.1.4 Abbreviations (Level AAA): applies when the audit targets Level AAA or higher. Abbreviations must have a way to find their expanded form, so abbreviations_unexpanded must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: abbreviations_unexpanded, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_1_4
+    reason: 'SC 3.1.4 Abbreviations (Level AAA) fails: abbreviations_unexpanded > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 3.1.5 Reading level (reading_level_too_high)
+  salience: 20
+  citation: 'SC 3.1.5 Reading level (Level AAA): applies when the audit targets Level AAA or higher. Text above lower secondary reading level must have a simpler version or supplement, so reading_level_too_high must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: reading_level_too_high, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_1_5
+    reason: 'SC 3.1.5 Reading level (Level AAA) fails: reading_level_too_high > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 3.1.6 Pronunciation (ambiguous_pronunciation)
+  salience: 20
+  citation: 'SC 3.1.6 Pronunciation (Level AAA): applies when the audit targets Level AAA or higher. Words whose meaning depends on pronunciation must have a way to find it, so ambiguous_pronunciation must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: ambiguous_pronunciation, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_1_6
+    reason: 'SC 3.1.6 Pronunciation (Level AAA) fails: ambiguous_pronunciation > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 3.2.5 Change on request (unrequested_context_change)
+  salience: 20
+  citation: 'SC 3.2.5 Change on request (Level AAA): applies when the audit targets Level AAA or higher. Context changes must happen only on user request or be possible to turn off, so unrequested_context_change must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: unrequested_context_change, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_2_5
+    reason: 'SC 3.2.5 Change on request (Level AAA) fails: unrequested_context_change > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 3.3.5 Help (context_help_missing)
+  salience: 20
+  citation: 'SC 3.3.5 Help (Level AAA): applies when the audit targets Level AAA or higher. Context-sensitive help must be available, so context_help_missing must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: context_help_missing, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_3_5
+    reason: 'SC 3.3.5 Help (Level AAA) fails: context_help_missing > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 3.3.6 Error prevention (all) (no_error_prevention_all_submissions)
+  salience: 20
+  citation: 'SC 3.3.6 Error prevention (all) (Level AAA): applies when the audit targets Level AAA or higher. Every submission must be reversible, checked or confirmable, so no_error_prevention_all_submissions must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: no_error_prevention_all_submissions, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_3_6
+    reason: 'SC 3.3.6 Error prevention (all) (Level AAA) fails: no_error_prevention_all_submissions > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Fail SC 3.3.9 Accessible authentication (enhanced) (auth_cognitive_test_any)
+  salience: 20
+  citation: 'SC 3.3.9 Accessible authentication (enhanced) (Level AAA): applies when the audit targets Level AAA or higher. Login must not require any cognitive function test, including object or image recognition, so auth_cognitive_test_any must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 3}
+    - {type: wcag, field: auth_cognitive_test_any, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_3_9
+    reason: 'SC 3.3.9 Accessible authentication (enhanced) (Level AAA) fails: auth_cognitive_test_any > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 3}
+- name: Gate Non-Conformant
+  salience: 50
+  citation: Any audited success criterion that fails makes the page non-conformant at the target level.
+  when:
+    all:
+    - {type: wcag_fail, field: level_rank, op: '>=', value: 1}
+  action: {verdict: NON_CONFORMANT, reason: One or more success criteria at the target level fail}
+- name: Gate Conformant
+  salience: 5
+  citation: A page is conformant at the target level only when the audit is complete and no audited success criterion fails.
+  when:
+    all:
+    - {type: wcag, field: audit_complete, op: ==, value: 1}
+    - not: {type: wcag_fail, field: level_rank, op: '>=', value: 1}
+  action: {verdict: CONFORMANT, reason: Audit complete and no failing success criteria at the target level}
