@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ai-rete-rag": {
+      "type": "http",
+      "url": "https://ai-rete-rag.com/mcp/auth"
+    }
+  }
+}

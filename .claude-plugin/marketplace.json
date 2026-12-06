@@ -1,0 +1,19 @@
+{
+  "name": "ai-rete-rag",
+  "owner": {
+    "name": "Zahara Jabeen"
+  },
+  "metadata": {
+    "description": "Skills that run on the ai·rete·rag MCP server: deterministic rule-engine verdicts with cited, explainable reasons."
+  },
+  "plugins": [
+    {
+      "name": "wcag-audit-rete",
+      "source": "./plugins/wcag-audit-rete",
+      "description": "Audit web pages and their audio/video against all WCAG 2.2 success criteria (A, AA or AAA), with verdicts from the ai·rete·rag rule engine.",
+      "version": "0.2.0",
+      "category": "accessibility",
+      "tags": ["wcag", "accessibility", "a11y", "audit", "compliance"]
+    }
+  ]
+}
