@@ -1,0 +1,13 @@
+{
+  "name": "wcag-audit-rete",
+  "description": "Audit web pages and their audio/video against all WCAG 2.2 success criteria (Level A, AA or AAA). Claude measures, the ai·rete·rag Rete engine issues every pass/fail, and the report cites the rule behind each verdict. Connects the ai·rete·rag MCP server.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Zahara Jabeen"
+  },
+  "homepage": "https://ai-rete-rag.com",
+  "privacyPolicyUrl": "https://ai-rete-rag.com/privacy",
+  "repository": "https://github.com/zaharajabeen13-create/ai-rete-rag-mcp",
+  "license": "MIT",
+  "keywords": ["accessibility", "wcag", "a11y", "audit", "compliance", "captions"]
+}
