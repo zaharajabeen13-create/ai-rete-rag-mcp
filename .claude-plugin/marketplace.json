@@ -11,7 +11,7 @@
       "name": "wcag-audit-rete",
       "source": "./plugins/wcag-audit-rete",
       "description": "Audit web pages and their audio/video against all WCAG 2.2 success criteria (A, AA or AAA), with verdicts from the ai·rete·rag rule engine.",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "category": "accessibility",
       "tags": [
         "wcag",

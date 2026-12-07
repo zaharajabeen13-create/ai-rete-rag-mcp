@@ -47,6 +47,20 @@ can't return *conforms* until nothing is.
 - WCAG only: EN 301 549, Section 508 and the ADA include requirements beyond
   WCAG that this plugin doesn't audit.
 
+## AI models
+
+Two AI models take part in an audit, and only one of them is yours:
+
+- **Claude, in your own session,** runs this skill: it opens the pages, measures
+  them and writes the report.
+- **Every pass/fail verdict** comes from the ai·rete·rag Rete rule engine, which
+  applies fixed rules and is not an AI model.
+- **The plain-language explanation** attached to each verdict (the report's
+  "Why" section) is written by a second AI model: **Anthropic's Claude, called
+  through the Anthropic API by the ai·rete·rag service** (ai-rete-rag.com, run by
+  Zahara Jabeen). It receives the audit facts and the WCAG policy text and
+  explains the verdict; it can't change the verdict.
+
 ## Data
 
 Audit facts (counts, page URLs and evidence notes) are sent to ai-rete-rag.com
