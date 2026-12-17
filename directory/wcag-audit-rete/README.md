@@ -11,12 +11,8 @@ for the audit trail.
 
 ## Use
 
-This is the Claude directory edition: it holds only instructions and data, and
-Claude does every step itself with a browser tool and the ai·rete·rag MCP
-server. (The edition in the
-[ai-rete-rag marketplace](https://github.com/zaharajabeen13-create/ai-rete-rag-mcp)
-does the same audit with helper scripts for merging facts and writing the
-report.)
+The plugin holds only instructions and data: Claude does every step itself
+with a browser tool and the ai·rete·rag MCP server.
 
 The plugin connects the ai·rete·rag MCP server at
 `https://ai-rete-rag.com/mcp/auth`. The first time a tool is used you sign in
