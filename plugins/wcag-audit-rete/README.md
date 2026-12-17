@@ -9,20 +9,15 @@ issues every pass/fail; the report only formats. So each verdict is
 reproducible and cites the rule and WCAG sentence behind it, with a decision ID
 for the audit trail.
 
-## Install (Claude Code)
-
-```
-/plugin marketplace add zaharajabeen13-create/ai-rete-rag-mcp
-/plugin install wcag-audit-rete@ai-rete-rag
-```
+## Getting started
 
 The plugin connects the ai·rete·rag MCP server at
 `https://ai-rete-rag.com/mcp/auth`. The first time a tool is used you sign in
 with Google in the browser; a free account is enough. Then ask, for example:
 "Audit https://example.com for WCAG 2.2 AA."
 
-Python 3.10+ is needed for the report scripts (`pip install pyyaml` to rebuild
-rules; `pip install playwright` only to scan local HTML files).
+The report scripts need Python 3.10 or later. Rebuilding the rules needs the
+PyYAML package, and scanning local HTML files needs Playwright.
 
 ## What it checks
 
