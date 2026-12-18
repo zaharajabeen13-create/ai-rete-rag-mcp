@@ -14,10 +14,9 @@ for the audit trail.
 The plugin holds only instructions and data: Claude does every step itself
 with a browser tool and the ai·rete·rag MCP server.
 
-The plugin connects the ai·rete·rag MCP server at
-`https://ai-rete-rag.com/mcp/auth`. The first time a tool is used you sign in
-with Google in the browser; a free account is enough. Then ask, for example:
-"Audit https://example.com for WCAG 2.2 AA."
+Ask, for example: "Audit https://example.com for WCAG 2.2 AA." The first time
+the rule engine is used, you sign in to ai·rete·rag with Google; a free account
+is enough.
 
 ## What it checks
 

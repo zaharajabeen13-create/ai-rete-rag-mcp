@@ -114,7 +114,7 @@ It measures; it never decides pass or fail.
 
   // 2.1.1 CANDIDATES only (method "review"): frameworks attach handlers with
   // addEventListener, which the DOM can't reveal, so a 0 here proves nothing and
-  // merge_facts.py won't treat it as tested. Candidates: inline onclick, widget
+  // Step 5 of the skill won't treat it as tested. Candidates: inline onclick, widget
   // roles, and pointer-cursor elements that are not keyboard-focusable.
   const FOCUSABLE = 'a[href],button,input,select,textarea,summary,iframe,[contenteditable="true"],[tabindex]:not([tabindex="-1"])';
   const kbCand = new Set();
@@ -336,8 +336,8 @@ It measures; it never decides pass or fail.
     facts,
     media,
     contrast_not_measured: contrastUnknown,
-    // Which fields are final, candidates or manual is defined in criteria.py
-    // (method auto/review/manual); merge_facts.py lists what still needs checking.
+    // Which fields are final, candidates or manual is defined in references/criteria.md
+    // (method auto/review/manual); Step 5 lists what still needs checking.
     examples,
   });
 })()
