@@ -69,7 +69,7 @@ Use the browser tools in this session. For each URL:
 2. Run the scanner: pass the code in the fenced block of `references/scanner.md`, unchanged, to the browser's JavaScript tool.
 3. Save the returned JSON as `<page-slug>.scan.json` in the working directory, so the facts and evidence can be checked later.
 
-For an HTML file the user attached, or a build served on localhost, open it in the browser the same way (a `localhost` URL, or ask the user to serve the file locally if the browser can't open files) and run the same scanner.
+For an HTML file the user attached, or a build served on localhost, open it in the browser the same way (if the browser can't open it, say so and ask for a page address it can reach) and run the same scanner.
 
 The scanner measures (`auto`): title, lang, zoom lock, bypass blocks, missing alt on visible images, form labels, link/control names (incl. untitled iframes), empty headings, target sizes (with the 2.5.8 spacing exception), and text contrast (it skips text over images and gradients and reports how many in `contrast_not_measured`; while that's above 0, a contrast count of 0 stays not tested until you check those visually). It also finds candidates (`review`) for click-only elements, autoplaying sound, moving media, aria-labels that don't contain the visible label, personal-data inputs without autocomplete, and meta refresh. Everything else is manual.
 

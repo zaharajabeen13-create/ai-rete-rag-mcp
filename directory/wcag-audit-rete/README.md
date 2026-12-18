@@ -14,11 +14,11 @@ for the audit trail.
 The plugin holds only instructions and data: Claude does every step itself
 with a browser tool and the ai·rete·rag MCP server.
 
-The plugin connects the
+Verdicts come from the
 [ai·rete·rag connector](https://claude.ai/directory/connectors/ai-rete-rag),
-listed in the Claude directory. The first time a tool is used you sign in
-with Google in the browser; a free account is enough. Then ask, for example:
-"Audit https://example.com for WCAG 2.2 AA."
+which uses a free ai·rete·rag account.
+
+Example request: "Audit our home page for WCAG 2.2 AA."
 
 ## What it checks
 
