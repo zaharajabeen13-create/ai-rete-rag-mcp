@@ -12,16 +12,17 @@ It measures; it never decides pass or fail.
   const facts = {};
   const examples = {};
 
+  const idOf = (el) => el.getAttribute('id') || '';
   const sel = (el) => {
     if (!el || !el.tagName) return '';
-    if (el.id) return `${el.tagName.toLowerCase()}#${el.id}`;
+    if (idOf(el)) return el.tagName.toLowerCase() + '#' + idOf(el);
     const parts = [];
     let n = el;
     for (let i = 0; n && n.nodeType === 1 && i < 4; i++, n = n.parentElement) {
       let p = n.tagName.toLowerCase();
       if (n.classList && n.classList.length) p += '.' + [...n.classList].slice(0, 2).join('.');
       const sib = n.parentElement ? [...n.parentElement.children].filter((c) => c.tagName === n.tagName) : [];
-      if (sib.length > 1) p += `:nth-of-type(${sib.indexOf(n) + 1})`;
+      if (sib.length > 1) p += ':nth-of-type(' + (sib.indexOf(n) + 1) + ')';
       parts.unshift(p);
     }
     return parts.join(' > ');
@@ -46,8 +47,8 @@ It measures; it never decides pass or fail.
     if (lb) return lb;
     const al = (el.getAttribute('aria-label') || '').trim();
     if (al) return al;
-    if (el.id) {
-      const l = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
+    if (idOf(el)) {
+      const l = document.querySelector('label[for="' + CSS.escape(idOf(el)) + '"]');
       if (l && text(l)) return text(l);
     }
     const wrap = el.closest('label');
@@ -99,7 +100,7 @@ It measures; it never decides pass or fail.
   record('form_fields_without_label', fields.filter((el) => {
     const n = byIdText(el.getAttribute('aria-labelledby')) || (el.getAttribute('aria-label') || '').trim();
     if (n) return false;
-    if (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)) return false;
+    if (idOf(el) && document.querySelector('label[for="' + CSS.escape(idOf(el)) + '"]')) return false;
     if (el.closest('label')) return false;
     return !(el.getAttribute('title') || '').trim(); // placeholder alone is not a label
   }));
@@ -149,7 +150,7 @@ It measures; it never decides pass or fail.
     if (['checkbox', 'radio', 'file', 'range', 'color'].includes((el.type || '').toLowerCase())) return false;
     const ac = (el.getAttribute('autocomplete') || '').trim().toLowerCase();
     if (ac && ac !== 'on' && ac !== 'off') return false;
-    const hint = [el.name, el.id, el.type, el.getAttribute('placeholder'), accName(el)].join(' ');
+    const hint = [el.getAttribute('name'), idOf(el), el.type, el.getAttribute('placeholder'), accName(el)].join(' ');
     return el.type === 'email' || el.type === 'tel' || PERSONAL.test(hint);
   }));
 
@@ -183,8 +184,8 @@ It measures; it never decides pass or fail.
   // and to other undersized targets' centres >= 24 px.
   const small = (r) => r.width < 24 || r.height < 24;
   const boxes = targets.map((el) => ({ el, r: rect(el) }));
-  const centre = (r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-  const distToBox = (p, r) => Math.hypot(Math.max(r.left - p.x, 0, p.x - r.right), Math.max(r.top - p.y, 0, p.y - r.bottom));
+  const centre = (r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 });
+  const distToBox = (p, r) => Math.hypot(Math.max(r.x - p.x, 0, p.x - r.right), Math.max(r.y - p.y, 0, p.y - r.bottom));
   const nested = (a, b) => a.contains(b) || b.contains(a);
   record('targets_below_24px', boxes.filter(({ el, r }) => {
     if (!small(r)) return false;
