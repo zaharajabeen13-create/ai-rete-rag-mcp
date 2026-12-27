@@ -32,13 +32,14 @@ def register(mcp: MCPServer, request: Requester) -> None:
     @mcp.tool(title="Get credit pricing", annotations=_READ_ONLY)
     async def get_pricing() -> str:
         """List the prepaid credit packs on sale. One credit pays for one
-        decision after the plan's monthly quota is used up. `amount` is in the
+        decision after the plan's monthly quota is used up, and lasts `credits_last_months`
+        months from payment. `amount` is in the
         currency's smallest unit (paise, cents). No account needed."""
         return await request("GET", "/credits/pricing")
 
     @mcp.tool(title="Check credit balance", annotations=_READ_ONLY)
     async def check_balance() -> str:
-        """Show this account's credit balance, its monthly spending cap, how much
+        """Show this account's credit balance, the next credits to expire, its monthly spending cap, how much
         of the cap is used or awaiting payment, and recent purchases with their
         status (open, paid, refunded, expired, failed)."""
         return await request("GET", "/credits")
