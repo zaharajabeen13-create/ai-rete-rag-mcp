@@ -108,7 +108,7 @@ class TestEndpointBasics:
         assert _parse(r)["result"]["serverInfo"]["name"] == "ai-rete-rag"
 
     @pytest.mark.anyio
-    async def test_all_ten_tools_are_exposed(self, client):
+    async def test_all_twelve_tools_are_exposed(self, client):
         # The remote transport must expose exactly what stdio does — same
         # definitions, different door.
         await _initialize(client)
@@ -118,7 +118,7 @@ class TestEndpointBasics:
         assert {t["name"] for t in _parse(r)["result"]["tools"]} == {
             "decide", "list_rules", "get_rule_source", "import_policy_rules",
             "put_rules", "ingest_text", "list_documents", "get_usage", "get_parameters",
-            "delete_domain",
+            "delete_domain", "get_decision", "get_decision_reasons",
         }
 
 
@@ -209,9 +209,9 @@ class TestCredentialIsolation:
     async def test_key_does_not_leak_to_the_next_caller(self, client, seen_keys):
         # The failure this guards against is silent and severe: a caller with
         # no key of their own inheriting the previous caller's account.
-        await _call_tool(client, "list_documents", {"domain": "loan"},
+        await _call_tool(client, "list_documents", {"domain": "fraud"},
                          headers={"Authorization": "Bearer ik_secret_one"})
-        await _call_tool(client, "list_documents", {"domain": "loan"})
+        await _call_tool(client, "list_documents", {"domain": "fraud"})
         assert seen_keys == ["ik_secret_one", ""]
 
     @pytest.mark.anyio
@@ -230,7 +230,7 @@ class TestCredentialIsolation:
         monkeypatch.setattr(srv, "API_KEY", "")
 
         await asyncio.gather(*(
-            _call_tool(client, "list_documents", {"domain": "loan"},
+            _call_tool(client, "list_documents", {"domain": "fraud"},
                        headers={"Authorization": f"Bearer ik_{tag}"})
             for tag in ("alpha", "beta", "gamma")
         ))
@@ -254,7 +254,7 @@ class TestCredentialIsolation:
         monkeypatch.setattr(srv, "USER_ID", "")
         monkeypatch.setattr(srv, "USER_EMAIL", "")
 
-        await _call_tool(client, "list_documents", {"domain": "loan"}, headers={
+        await _call_tool(client, "list_documents", {"domain": "fraud"}, headers={
             "X-User-Id": "someone-elses-account",
             "X-User-Email": "victim@example.com",
         })
@@ -266,7 +266,7 @@ class TestCredentialIsolation:
 
     @pytest.mark.anyio
     async def test_non_bearer_authorization_is_ignored(self, client, seen_keys):
-        await _call_tool(client, "list_documents", {"domain": "loan"},
+        await _call_tool(client, "list_documents", {"domain": "fraud"},
                          headers={"Authorization": "Basic dXNlcjpwYXNz"})
         assert seen_keys == [""]
 
@@ -290,14 +290,14 @@ class TestRateLimitAttribution:
 
     @pytest.mark.anyio
     async def test_caller_ip_is_forwarded(self, client, sent_headers):
-        await _call_tool(client, "list_documents", {"domain": "loan"})
+        await _call_tool(client, "list_documents", {"domain": "fraud"})
         assert sent_headers[0].get("X-Forwarded-For")
 
     @pytest.mark.anyio
     async def test_caller_supplied_forwarded_for_is_not_trusted(self, client, sent_headers):
         # Otherwise anyone could pick an IP to dodge the limit, or wear
         # someone else's and exhaust their bucket.
-        await _call_tool(client, "list_documents", {"domain": "loan"},
+        await _call_tool(client, "list_documents", {"domain": "fraud"},
                          headers={"X-Forwarded-For": "203.0.113.9"})
         assert sent_headers[0].get("X-Forwarded-For") != "203.0.113.9"
 
@@ -322,7 +322,7 @@ class TestUsageChannel:
             return "{}"
 
         monkeypatch.setattr(srv, "_request", fake_request)
-        await _call_tool(client, "list_documents", {"domain": "loan"})
+        await _call_tool(client, "list_documents", {"domain": "fraud"})
         assert sent[0]["X-Client-Channel"] == "mcp-remote"
 
     def test_stdio_server_alone_labels_calls_mcp_stdio(self):
@@ -513,10 +513,10 @@ class TestFactSources:
 
         monkeypatch.setattr(srv, "_request", fake_request)
         await _call_tool(client, "decide", {
-            "domain": "loan", "query": "approve?", "facts": {"credit_score": 700},
-            "fact_sources": {"credit_score": "credit-report.pdf"},
+            "domain": "fraud", "query": "approve?", "facts": {"amount_usd": 700},
+            "fact_sources": {"amount_usd": "receipt.pdf"},
         })
-        assert sent[0]["fact_sources"] == {"credit_score": "credit-report.pdf"}
+        assert sent[0]["fact_sources"] == {"amount_usd": "receipt.pdf"}
 
     @pytest.mark.anyio
     async def test_omitted_when_not_given(self, client, monkeypatch):
@@ -527,7 +527,7 @@ class TestFactSources:
             return "{}"
 
         monkeypatch.setattr(srv, "_request", fake_request)
-        await _call_tool(client, "decide", {"domain": "loan", "query": "approve?"})
+        await _call_tool(client, "decide", {"domain": "fraud", "query": "approve?"})
         assert "fact_sources" not in sent[0]
 
 
@@ -549,23 +549,23 @@ class TestDocumentValidity:
     @pytest.mark.anyio
     async def test_ingest_passes_dates_and_supersedes(self, client, sent):
         await _call_tool(client, "ingest_text", {
-            "domain": "loan", "text": "DTI limit is 40%", "source": "dti-2026.txt",
-            "effective_from": "2026-07-01", "supersedes": "dti-2025.txt",
+            "domain": "fraud", "text": "Velocity limit is 5 per hour", "source": "velocity-2026.txt",
+            "effective_from": "2026-07-01", "supersedes": "velocity-2025.txt",
         })
         assert sent[0]["effective_from"] == "2026-07-01"
-        assert sent[0]["supersedes"] == "dti-2025.txt"
+        assert sent[0]["supersedes"] == "velocity-2025.txt"
         assert "effective_until" not in sent[0]
 
     @pytest.mark.anyio
     async def test_ingest_without_dates_sends_none(self, client, sent):
-        await _call_tool(client, "ingest_text", {"domain": "loan", "text": "x"})
+        await _call_tool(client, "ingest_text", {"domain": "fraud", "text": "x"})
         assert set(sent[0]) == {"domain", "text", "metadata"}
 
     @pytest.mark.anyio
     async def test_decide_passes_as_of(self, client, sent):
-        await _call_tool(client, "decide", {"domain": "loan", "query": "q", "as_of": "2026-06-30"})
+        await _call_tool(client, "decide", {"domain": "fraud", "query": "q", "as_of": "2026-06-30"})
         assert sent[0]["as_of"] == "2026-06-30"
-        await _call_tool(client, "decide", {"domain": "loan", "query": "q"})
+        await _call_tool(client, "decide", {"domain": "fraud", "query": "q"})
         assert "as_of" not in sent[1]
 
 
@@ -589,13 +589,13 @@ class TestToolResultShape:
         # With structured output on, the SDK also sent the reply as one escaped
         # string in structuredContent, which clients are told to prefer.
         async def fake_request(method: str, path: str, **kwargs):
-            return json.dumps({"domain": "loan", "rules_yaml": "- name: a\n",
+            return json.dumps({"domain": "fraud", "rules_yaml": "- name: a\n",
                                "rules": [{}], "editable": False, "exists": True})
         monkeypatch.setattr(srv, "_request", fake_request)
-        body = await _call_tool(client, "get_rule_source", {"domain": "loan"})
+        body = await _call_tool(client, "get_rule_source", {"domain": "fraud"})
         result = body["result"]
         assert "structuredContent" not in result
-        assert result["content"][0]["text"].startswith("Complete rule set for domain `loan`")
+        assert result["content"][0]["text"].startswith("Complete rule set for domain `fraud`")
         assert result.get("isError") is False
 
     @pytest.mark.anyio
@@ -610,7 +610,7 @@ class TestToolResultShape:
         # A refusal used to arrive as ordinary text with isError false, so a
         # client could not tell "sign in required" from data.
         _fake_api(monkeypatch, lambda req: httpx.Response(401, json={"detail": "Sign in required"}))
-        body = await _call_tool(client, "list_documents", {"domain": "loan"})
+        body = await _call_tool(client, "list_documents", {"domain": "fraud"})
         result = body["result"]
         assert result["isError"] is True
         assert result["content"][0]["text"] == (
@@ -621,6 +621,6 @@ class TestToolResultShape:
         def unreachable(req):
             raise httpx.ConnectError("no route", request=req)
         _fake_api(monkeypatch, unreachable)
-        body = await _call_tool(client, "list_documents", {"domain": "loan"})
+        body = await _call_tool(client, "list_documents", {"domain": "fraud"})
         assert body["result"]["isError"] is True
         assert "could not reach" in body["result"]["content"][0]["text"]

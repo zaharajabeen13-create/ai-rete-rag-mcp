@@ -9,6 +9,7 @@ explanations.
 Configuration (environment variables):
     AI_RETE_RAG_API_KEY     Your API key (create one at ai-rete-rag.com Settings) — recommended
     AI_RETE_RAG_API_URL     Base URL of the ai·rete·rag API (default: https://ai-rete-rag.com)
+    AI_RETE_RAG_ENABLE_CREDITS  Set to 1 to add the credit tools (off by default)
     AI_RETE_RAG_USER_ID     Legacy fallback identity when no API key is set
     AI_RETE_RAG_USER_EMAIL  Legacy fallback email when no API key is set
 """
@@ -16,12 +17,15 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from contextvars import ContextVar
 from typing import Any, Literal
 
 import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+
+from . import credits
 
 API_URL = os.environ.get("AI_RETE_RAG_API_URL", "https://ai-rete-rag.com").rstrip("/")
 API_KEY = os.environ.get("AI_RETE_RAG_API_KEY", "")
@@ -72,11 +76,17 @@ mcp = MCPServer(
         "`unverified_citations`, then save with `put_rules` (validate with dry_run "
         "first) and keep each rule's `citation` in the YAML. Use `get_rule_source` to "
         "see current rules before editing them. "
+        "With an API key, each `decide` is saved under its `decision_id`: "
+        "`get_decision` fetches that saved record later (facts, firings, the rule "
+        "snapshot and whether the rules changed since), and `get_decision_reasons` "
+        "returns the rule-stated reasons behind an unfavourable verdict. "
         "If a save or ingest is refused with a domain limit, `delete_domain` frees a "
         "slot, but only after the user confirms which domain to delete; copies of the "
         "demo domains never count toward the limit. "
-        "Built-in demo domains: loan, fraud, clinical, blockchain, insurance, "
-        "legal, operations, ecommerce."
+        "Built-in demo domains: fraud, clinical, blockchain, insurance, "
+        "legal, operations, ecommerce. Rules that decide credit or housing "
+        "eligibility (loans, mortgages, credit scoring, tenant screening) are not "
+        "supported: saves, imports and decisions for them are refused."
     ),
 )
 
@@ -166,15 +176,15 @@ async def decide(
     response carries `next_step`: how to get a free key for your own rules.
 
     Args:
-        domain: Rule-set domain, e.g. "loan", "fraud", "clinical".
+        domain: Rule-set domain, e.g. "fraud", "clinical", "ecommerce".
         query: Natural-language question or decision request.
         facts: Structured facts for working memory, e.g.
-            {"credit_score": 710, "annual_income": 85000}, keyed by the
+            {"amount_usd": 4200, "transactions_last_hour": 6}, keyed by the
             field names the domain's rules test. Facts read from photos,
             document scans, voice notes or video belong here too; explicit
             facts always win over anything extracted server-side.
         fact_sources: Where each fact in `facts` came from, e.g.
-            {"monthly_income": "payslip.jpg", "claim_usd": "voice note 1"}.
+            {"amount_usd": "receipt.jpg", "claim_usd": "voice note 1"}.
             Stored in the decision's audit record so a reviewer can tell
             typed facts from ones read off evidence. Facts without a source
             are recorded as "request".
@@ -190,7 +200,8 @@ async def decide(
             on every plan including the free tier).
             rule_firings come back in causal order: a rule that matched a fact
             asserted by an earlier firing appears after it, with the derived
-            facts listed under `asserted_facts`.
+            facts listed under `asserted_facts`. Each firing's `citation` is
+            the policy sentence its rule encodes, or "" when the rule has none.
         filter_retrieval_with_rules: Pattern 01 — run the rules first and let a
             fired rule's `retrieval_scope` action narrow which documents the
             retrieval searches before it runs.
@@ -341,7 +352,7 @@ async def delete_domain(domain: str, confirm: str) -> str:
 
     Decision audit records are kept for the audit trail. A domain created later
     under the same name starts empty, with a fresh history. The shared demo
-    domains are never affected: deleting `loan` removes only your own copy of it.
+    domains are never affected: deleting `fraud` removes only your own copy of it.
 
     Args:
         domain: The domain to delete.
@@ -417,13 +428,13 @@ async def put_rules(domain: str, rules_yaml: str, dry_run: bool = False) -> str:
         - name: "Approve"
           salience: 10
           conditions:
-            - type: loan
-              field: credit_score
-              op: ">="
-              value: 700
+            - type: return_request
+              field: days_since_delivery
+              op: "<="
+              value: 30
           action:
             verdict: "APPROVED"
-            reason: "Credit score meets threshold"
+            reason: "Return is within the 30-day window"
 
     Tree form — `when:` holds nested all/any/not condition groups, and an
     action may assert derived facts that other rules consume (forward
@@ -509,14 +520,82 @@ async def import_policy_rules(domain: str, policy_text: str) -> str:
     )
 
 
-@mcp.tool(title="Check usage and quota", annotations=READ_ONLY)
-async def get_usage() -> str:
-    """Show this account's decision usage, plan, and remaining monthly quota."""
+def _require_identity() -> None:
+    """Raise a readable `ToolError` when the call carries no identity, for the
+    tools that only work on an account (usage, saved decisions)."""
     if not current_api_key() and not USER_ID:
         raise ToolError("no API key. Set AI_RETE_RAG_API_KEY when running locally, "
                         "or send it as an Authorization: Bearer header when connecting "
                         "to a remote endpoint.")
+
+
+# A decision id is a uuid. It goes into the request path, so anything else
+# (a slash, "..") is refused here rather than allowed to reach another route.
+_DECISION_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+
+
+def _decision_path(decision_id: str, suffix: str = "") -> str:
+    if not _DECISION_ID.fullmatch(decision_id or ""):
+        raise ToolError("decision_id must be the id a decision returned "
+                        "(letters, digits, '-' or '_', at most 64 characters).")
+    _require_identity()
+    return f"/decisions/{decision_id}{suffix}"
+
+
+@mcp.tool(title="Get a saved decision", annotations=READ_ONLY)
+async def get_decision(decision_id: str) -> str:
+    """Fetch a saved decision by its `decision_id`: the audit record of a
+    decision made earlier with this account's API key.
+
+    Returns the domain, query, facts and `fact_sources`, verdict and
+    confidence, every rule firing (each with its rule's `citation`) and rule
+    evaluation, the explanation and the policy passages it was grounded in,
+    and `rules_snapshot`, the exact rules the decision ran on. `rules_version`
+    is the hash of that snapshot and `current_rules_version` the hash of the
+    domain's rules now; `rules_changed_since` is true when they differ.
+    Decisions made without an API key are not saved, so they cannot be
+    fetched. Only the account that made a decision can read it.
+
+    Args:
+        decision_id: The `decision_id` a decision returned.
+    """
+    return await _request("GET", _decision_path(decision_id))
+
+
+@mcp.tool(title="Get the reasons for a decision", annotations=READ_ONLY)
+async def get_decision_reasons(decision_id: str, adverse_verdicts: list[str] | None = None) -> str:
+    """The rule-stated reasons behind a saved decision's unfavourable verdict.
+
+    Every reason comes from a rule that fired, never from the language model.
+    Returns `adverse` (whether the verdict counts as unfavourable), up to four
+    `reasons` ranked by salience, each with the rule's stated reason, its
+    `citation` and the facts that met its conditions as `evidence`, any
+    further unfavourable firings as `additional_reasons`, `warnings` (for
+    example a verdict no rule explains, or rules changed since), and
+    `notice_text`, a draft plain-text statement of the reasons for a reviewer
+    to check before it is used.
+
+    Args:
+        decision_id: The `decision_id` a decision returned.
+        adverse_verdicts: Verdicts to treat as unfavourable, e.g.
+            ["ESCALATE", "BLOCK"], for rule sets that do not use DENIED,
+            DECLINED or REJECTED. At most 20.
+    """
+    params = None
+    if adverse_verdicts:
+        params = {"adverse_verdicts": ",".join(v.strip() for v in adverse_verdicts)}
+    return await _request("GET", _decision_path(decision_id, "/adverse-action"), params=params)
+
+
+@mcp.tool(title="Check usage and quota", annotations=READ_ONLY)
+async def get_usage() -> str:
+    """Show this account's decision usage, plan, and remaining monthly quota."""
+    _require_identity()
     return await _request("GET", "/usage")
+
+
+# Off unless AI_RETE_RAG_ENABLE_CREDITS is set; see credits.py for why.
+credits.register_if_enabled(mcp, _request, os.environ)
 
 
 def main() -> None:
