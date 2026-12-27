@@ -22,6 +22,8 @@ the LLM only explains *why*, grounded in your ingested policy documents.
 | `list_documents` | Browse a domain's ingested documents |
 | `delete_domain` | Delete your own copy of a domain (rules and documents) to free a slot in your plan's domain limit; decision audits are kept |
 | `get_usage` | Check your plan and remaining monthly decision quota |
+| `get_decision` | Fetch a saved decision by its `decision_id`: facts, firings with citations, the exact rules it ran on, and whether they changed since (needs an API key) |
+| `get_decision_reasons` | The rule-stated reasons behind a saved decision's unfavourable verdict, with each rule's citation and the facts that met it, plus a draft statement for review |
 
 ## Prompt: `decide_case`
 
@@ -125,15 +127,24 @@ Environment variables:
 | `AI_RETE_RAG_API_KEY` | *(none)* | Your API key — authenticates calls and ties them to your plan quota |
 | `AI_RETE_RAG_API_URL` | `https://ai-rete-rag.com` | API base URL — point at `http://localhost:8000` for local dev |
 
-Without a key you can still explore the shared demo domains (`loan`, `fraud`,
-`clinical`, …) subject to free-tier limits.
+Without a key you can still explore the shared demo domains (`fraud`,
+`clinical`, `ecommerce`, …) subject to free-tier limits.
 
 ## Example
 
-> "Use ai·rete·rag to decide whether this loan application should be approved:
-> credit score 645, annual income $52k, requested amount $30k."
+> "Use ai·rete·rag to decide whether this card transaction should be flagged:
+> $4,200, the sixth transaction in the last hour, from a new device."
 
-Claude calls `decide(domain="loan", facts={...})` and returns the rule-derived
-verdict plus a plain-English explanation citing the underwriting policy.
+Claude calls `decide(domain="fraud", facts={...})` and returns the rule-derived
+verdict plus a plain-English explanation citing the fraud policy.
+
+Rules that decide credit or housing eligibility (loans, mortgages, credit
+scoring, tenant screening) are not supported; the server refuses them.
 
 <!-- mcp-name: com.ai-rete-rag/ai-rete-rag-mcp -->
+
+## Credit tools (opt-in)
+
+Set `AI_RETE_RAG_ENABLE_CREDITS=1` to add `get_pricing`, `check_balance` and
+`buy_credits`. They are off by default. `buy_credits` never charges anything: it
+returns a page where the account holder pays.

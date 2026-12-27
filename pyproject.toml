@@ -1,6 +1,6 @@
 [project]
 name = "ai-rete-rag-mcp"
-version = "0.12.1"
+version = "0.14.0"
 description = "MCP server for ai·rete·rag — deterministic rule-based decisions with RAG-powered explanations"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -36,3 +36,12 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["ai_rete_rag_mcp"]
+
+[tool.coverage.run]
+source = ["ai_rete_rag_mcp"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+skip_covered = true
+exclude_also = ['if __name__ == .__main__.:']
