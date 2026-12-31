@@ -1,6 +1,6 @@
 # WCAG 2.2 criteria table
 
-One row per fact field. Every WCAG 2.2 success criterion has at least one row.
+One row per check. Every WCAG 2.2 success criterion has at least one row, and a field can have two: a link with no name fails both 2.4.4 and 4.1.2.
 Distinct success criteria: Level A 31, up to AA 55, up to AAA 86.
 A row is in scope when its level is at or below the target level (A < AA < AAA).
 
@@ -28,13 +28,16 @@ Method: `auto` = the scanner's count is final; `review` = the scanner only finds
 | 2.3.1 | Three flashes or below threshold | A | `flashing_content_over_threshold` | manual | Remove flashes faster than three per second, or keep them below the general and red flash thresholds. |
 | 2.4.1 | Bypass blocks | A | `missing_bypass_mechanism` | auto | Add a 'Skip to content' link and a <main> landmark. |
 | 2.4.2 | Page titled | A | `page_missing_title` | auto | Give each page a unique, descriptive <title>. |
+| 2.4.2 | Page titled | A | `page_title_not_descriptive` | manual | Rewrite the <title> so it names the page's topic first, then the site. |
 | 2.4.3 | Focus order | A | `focus_order_failures` | manual | Remove positive tabindex values and keep DOM order logical; move focus into opened dialogs and back on close. |
 | 2.4.4 | Link purpose (in context) | A | `links_without_accessible_name` | auto | Give icon/image links text via alt, aria-label or visually hidden text. |
+| 2.4.4 | Link purpose (in context) | A | `link_purpose_unclear` | manual | Say where the link goes ('Read the refund policy', not 'Click here'), or tie it to its heading with aria-describedby. |
 | 2.5.1 | Pointer gestures | A | `path_gestures_without_alternative` | manual | Offer buttons (e.g. +/- for zoom, arrows for carousels) alongside swipe or pinch gestures. |
 | 2.5.2 | Pointer cancellation | A | `down_event_activation` | manual | Trigger actions on click/pointerup, not mousedown/pointerdown. |
 | 2.5.3 | Label in name | A | `label_not_in_accessible_name` | review | Make aria-label start with (or include) the visible label text, or drop aria-label. |
 | 2.5.4 | Motion actuation | A | `motion_actuation_without_alternative` | manual | Provide a button alternative to shake/tilt actions and a setting to disable motion input. |
 | 3.1.1 | Language of page | A | `page_missing_lang` | auto | Set <html lang=".."> to the page language. |
+| 3.1.1 | Language of page | A | `page_lang_incorrect` | manual | Correct <html lang=".."> so it matches the language the page is written in. |
 | 3.2.1 | On focus | A | `context_change_on_focus` | manual | Don't open windows, submit forms or move focus when an element merely receives focus. |
 | 3.2.2 | On input | A | `context_change_on_input` | manual | Don't navigate or submit on select/checkbox change; use an explicit submit button. |
 | 3.2.6 | Consistent help | A | `inconsistent_help_location` | manual | Keep contact/help links in the same place and order on every page. |
@@ -42,6 +45,8 @@ Method: `auto` = the scanner's count is final; `review` = the scanner only finds
 | 3.3.2 | Labels or instructions | A | `inputs_without_instructions` | manual | State required fields and formats (e.g. date format) in visible text. |
 | 3.3.7 | Redundant entry | A | `redundant_entry_required` | manual | Auto-fill previously entered information or offer 'same as above'. |
 | 4.1.2 | Name, role, value | A | `controls_without_accessible_name` | auto | Name icon buttons, custom player controls and iframes (title attribute). |
+| 4.1.2 | Name, role, value | A | `form_fields_without_accessible_name` | auto | Give every field a <label for>, aria-labelledby or aria-label so assistive technology can announce it. |
+| 4.1.2 | Name, role, value | A | `links_without_accessible_name` | auto | Give icon/image links text via alt, aria-label or visually hidden text. |
 | 4.1.2 | Name, role, value | A | `custom_control_state_not_exposed` | manual | Expose state with aria-expanded, aria-selected, aria-checked, aria-pressed or native elements. |
 | 1.2.4 | Captions (live) | AA | `live_video_without_captions` | manual | Provide real-time (CART or live-caption) captions for live streams. |
 | 1.2.5 | Audio description (prerecorded) | AA | `prerecorded_video_without_audio_description` | manual | Add a <track kind="descriptions">, a described version, or narrate key visuals in the main audio. |
@@ -49,6 +54,7 @@ Method: `auto` = the scanner's count is final; `review` = the scanner only finds
 | 1.3.5 | Identify input purpose | AA | `inputs_missing_autocomplete` | review | Add autocomplete tokens (name, email, tel, street-address, ...) to personal-data fields. |
 | 1.4.3 | Contrast (minimum) | AA | `text_contrast_failures` | auto | Raise text contrast to 4.5:1 (3:1 for large text). |
 | 1.4.4 | Resize text | AA | `viewport_zoom_disabled` | auto | Remove user-scalable=no and any maximum-scale below 2 from the viewport meta tag. |
+| 1.4.4 | Resize text | AA | `text_resize_failures` | manual | Use relative units and flexible containers so nothing is cut off, overlaps or disappears at 200% zoom. |
 | 1.4.5 | Images of text | AA | `images_of_text` | manual | Replace images of text with styled HTML text. |
 | 1.4.10 | Reflow | AA | `reflow_failures` | manual | Use responsive layout so content fits 320 CSS px without horizontal scrolling. |
 | 1.4.11 | Non-text contrast | AA | `non_text_contrast_failures` | manual | Give UI component borders, focus rings and meaningful icons 3:1 contrast. |

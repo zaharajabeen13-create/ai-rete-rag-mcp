@@ -115,6 +115,20 @@
     if (el.closest('label')) return false;
     return !(el.getAttribute('title') || '').trim(); // placeholder alone is not a label
   }));
+  // 4.1.2 asks a different question from 1.3.1: is there any name at all? A
+  // field's own text (select options, textarea value) is never its name, so
+  // accName() can't be used. A placeholder does give a text field a name.
+  const TEXT_LIKE = ['text', 'search', 'url', 'tel', 'email', 'password', 'number', 'textarea'];
+  const fieldName = (el) => {
+    const n = byIdText(el.getAttribute('aria-labelledby')) || (el.getAttribute('aria-label') || '').trim();
+    if (n) return n;
+    const l = [...(el.labels || [])].map(text).join(' ').trim();
+    if (l) return l;
+    const t = (el.getAttribute('title') || '').trim();
+    if (t) return t;
+    return TEXT_LIKE.includes((el.type || '').toLowerCase()) ? (el.getAttribute('placeholder') || '').trim() : '';
+  };
+  record('form_fields_without_accessible_name', fields.filter((el) => !fieldName(el)));
 
   // ---- Links & controls -----------------------------------------------
   record('links_without_accessible_name',
@@ -233,6 +247,20 @@
   };
   const contrastFail = [], enhancedFail = [];
   let contrastUnknown = 0;
+  const measureText = (el, s, alpha = 1) => {
+    let fg = parseColor(s.color);
+    const bg = bgOf(el);
+    if (!fg || !bg) { contrastUnknown++; return; }
+    fg.a *= alpha;
+    if (fg.a < 1) fg = blend(fg, bg);
+    const L1 = lum(fg), L2 = lum(bg);
+    const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+    const px = parseFloat(s.fontSize);
+    const bold = parseInt(s.fontWeight, 10) >= 700;
+    const large = px >= 24 || (bold && px >= 18.66);
+    if (ratio < (large ? 3 : 4.5)) contrastFail.push(el);
+    if (ratio < (large ? 4.5 : 7)) enhancedFail.push(el);
+  };
   const seen = new Set();
   const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
@@ -242,18 +270,14 @@
     if (!el || seen.has(el) || !visible(el) || el.closest('script,style,noscript,[aria-hidden="true"]')) continue;
     seen.add(el);
     if (el.closest('button:disabled,input:disabled,[aria-disabled="true"]')) continue; // inactive UI exempt
-    const s = getComputedStyle(el);
-    let fg = parseColor(s.color);
-    const bg = bgOf(el);
-    if (!fg || !bg) { contrastUnknown++; continue; }
-    if (fg.a < 1) fg = blend(fg, bg);
-    const L1 = lum(fg), L2 = lum(bg);
-    const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
-    const px = parseFloat(s.fontSize);
-    const bold = parseInt(s.fontWeight, 10) >= 700;
-    const large = px >= 24 || (bold && px >= 18.66);
-    if (ratio < (large ? 3 : 4.5)) contrastFail.push(el);
-    if (ratio < (large ? 4.5 : 7)) enhancedFail.push(el);
+    measureText(el, getComputedStyle(el));
+  }
+  // A placeholder is text too, but it lives in an attribute, so the walker misses it.
+  for (const el of fields) {
+    if (!TEXT_LIKE.includes((el.type || '').toLowerCase()) || el.value || el.disabled) continue;
+    if (!(el.getAttribute('placeholder') || '').trim()) continue;
+    const s = getComputedStyle(el, '::placeholder');
+    measureText(el, s, parseFloat(s.opacity) || 1);
   }
   record('text_contrast_failures', contrastFail);
   record('enhanced_contrast_failures', enhancedFail);
