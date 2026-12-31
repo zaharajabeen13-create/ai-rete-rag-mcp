@@ -1,8 +1,8 @@
 # wcag-audit-rete
 
-A Claude plugin that audits web pages, and their audio and video, against
-**all WCAG 2.2 success criteria** at Level A, AA or AAA, and writes a
-conformance report people can act on.
+Audits web pages, and their audio and video, against **all WCAG 2.2 success
+criteria** at Level A, AA or AAA, and writes a conformance report people can
+act on.
 
 Claude measures; the [ai·rete·rag](https://ai-rete-rag.com) Rete rule engine
 issues every pass/fail; the report only formats. So each verdict is
@@ -21,14 +21,18 @@ Example request: "Audit our home page for WCAG 2.2 AA."
 ## What it checks
 
 - **Automatically:** page title and language, zoom lock, bypass blocks, missing
-  alt text, form labels, link and control names, empty headings, target size
-  (with the 2.5.8 spacing exception) and text contrast.
+  alt text, form labels, names of form fields, links and controls, empty
+  headings, target size (with the 2.5.8 spacing exception) and text contrast,
+  placeholders included.
 - **Candidates Claude then confirms:** keyboard-only access, autoplaying sound,
   moving content, label-in-name, input autocomplete, time limits.
 - **By Claude in the browser:** captions, audio description and transcripts on
   every video and audio item (including YouTube/Vimeo players), keyboard pass,
-  reflow at 320 px, text spacing, hover content, structure, forms, and
-  consistency across pages.
+  200% zoom, reflow at 320 px, text spacing, hover content, structure, whether
+  titles and links say what they are for, forms, and consistency across pages.
+
+Claude first opens each dialog, form, menu and tab on a page, so what sits
+behind a button is checked too.
 
 An audit is **complete** only when every success criterion at the target level
 has a value. Anything not checked is listed as *not tested*, and the engine
@@ -57,8 +61,17 @@ Two AI models take part in an audit, and only one of them is yours:
 
 ## Data
 
-Audit facts (counts, page URLs and evidence notes) are sent to ai-rete-rag.com
-so the engine can decide; page content isn't. See the
+Audit facts (counts, page addresses and short evidence notes) are sent to
+ai-rete-rag.com so the engine can decide; the pages themselves aren't.
+
+Your ai·rete·rag account keeps:
+
+- **Each audit decision,** so a report can be traced later.
+- **The rules and policy text,** in a domain named `wcag`. Claude saves them when
+  they are missing or out of date, and they replace the rules in that domain.
+
+Claude deletes a domain only if your plan's limit blocks that save and you
+choose which one to remove. See the
 [privacy policy](https://ai-rete-rag.com/privacy).
 
 ## License
