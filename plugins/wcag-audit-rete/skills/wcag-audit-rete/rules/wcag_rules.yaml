@@ -248,7 +248,7 @@
       fields: {level_rank: 1}
 - name: Fail SC 2.4.2 Page titled (page_missing_title)
   salience: 30
-  citation: 'SC 2.4.2 Page titled (Level A): applies when the audit targets Level A or higher. Every page must have a descriptive title, so page_missing_title must be 0.'
+  citation: 'SC 2.4.2 Page titled (Level A): applies when the audit targets Level A or higher. Every page must have a title, so page_missing_title must be 0.'
   when:
     all:
     - {type: wcag, field: target_level_rank, op: '>=', value: 1}
@@ -256,6 +256,19 @@
   action:
     verdict: FAIL_2_4_2
     reason: 'SC 2.4.2 Page titled (Level A) fails: page_missing_title > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.4.2 Page titled (page_title_not_descriptive)
+  salience: 30
+  citation: 'SC 2.4.2 Page titled (Level A): applies when the audit targets Level A or higher. Each page title must describe the page''s topic or purpose, so page_title_not_descriptive must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: page_title_not_descriptive, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_2
+    reason: 'SC 2.4.2 Page titled (Level A) fails: page_title_not_descriptive > 0'
     assert:
     - type: wcag_fail
       fields: {level_rank: 1}
@@ -274,7 +287,7 @@
       fields: {level_rank: 1}
 - name: Fail SC 2.4.4 Link purpose (in context) (links_without_accessible_name)
   salience: 30
-  citation: 'SC 2.4.4 Link purpose (in context) (Level A): applies when the audit targets Level A or higher. Every link must have an accessible name describing its purpose, so links_without_accessible_name must be 0.'
+  citation: 'SC 2.4.4 Link purpose (in context) (Level A): applies when the audit targets Level A or higher. Every link must have an accessible name, so links_without_accessible_name must be 0.'
   when:
     all:
     - {type: wcag, field: target_level_rank, op: '>=', value: 1}
@@ -282,6 +295,19 @@
   action:
     verdict: FAIL_2_4_4
     reason: 'SC 2.4.4 Link purpose (in context) (Level A) fails: links_without_accessible_name > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 2.4.4 Link purpose (in context) (link_purpose_unclear)
+  salience: 30
+  citation: 'SC 2.4.4 Link purpose (in context) (Level A): applies when the audit targets Level A or higher. Each link''s purpose must be clear from its text, or from its text and the sentence, list item, table cell or heading it belongs to, so link_purpose_unclear must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: link_purpose_unclear, op: '>', value: 0}
+  action:
+    verdict: FAIL_2_4_4
+    reason: 'SC 2.4.4 Link purpose (in context) (Level A) fails: link_purpose_unclear > 0'
     assert:
     - type: wcag_fail
       fields: {level_rank: 1}
@@ -347,6 +373,19 @@
   action:
     verdict: FAIL_3_1_1
     reason: 'SC 3.1.1 Language of page (Level A) fails: page_missing_lang > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 3.1.1 Language of page (page_lang_incorrect)
+  salience: 30
+  citation: 'SC 3.1.1 Language of page (Level A): applies when the audit targets Level A or higher. The declared language must match the main language of the page''s text, so page_lang_incorrect must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: page_lang_incorrect, op: '>', value: 0}
+  action:
+    verdict: FAIL_3_1_1
+    reason: 'SC 3.1.1 Language of page (Level A) fails: page_lang_incorrect > 0'
     assert:
     - type: wcag_fail
       fields: {level_rank: 1}
@@ -430,7 +469,7 @@
       fields: {level_rank: 1}
 - name: Fail SC 4.1.2 Name, role, value (controls_without_accessible_name)
   salience: 30
-  citation: 'SC 4.1.2 Name, role, value (Level A): applies when the audit targets Level A or higher. Every interactive control must expose an accessible name and role, so controls_without_accessible_name must be 0.'
+  citation: 'SC 4.1.2 Name, role, value (Level A): applies when the audit targets Level A or higher. Every button, widget and embedded frame must expose an accessible name and role, so controls_without_accessible_name must be 0.'
   when:
     all:
     - {type: wcag, field: target_level_rank, op: '>=', value: 1}
@@ -438,6 +477,32 @@
   action:
     verdict: FAIL_4_1_2
     reason: 'SC 4.1.2 Name, role, value (Level A) fails: controls_without_accessible_name > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 4.1.2 Name, role, value (form_fields_without_accessible_name)
+  salience: 30
+  citation: 'SC 4.1.2 Name, role, value (Level A): applies when the audit targets Level A or higher. Every form field must expose an accessible name, so form_fields_without_accessible_name must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: form_fields_without_accessible_name, op: '>', value: 0}
+  action:
+    verdict: FAIL_4_1_2
+    reason: 'SC 4.1.2 Name, role, value (Level A) fails: form_fields_without_accessible_name > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 1}
+- name: Fail SC 4.1.2 Name, role, value (links_without_accessible_name)
+  salience: 30
+  citation: 'SC 4.1.2 Name, role, value (Level A): applies when the audit targets Level A or higher. Every link must expose an accessible name, so links_without_accessible_name must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 1}
+    - {type: wcag, field: links_without_accessible_name, op: '>', value: 0}
+  action:
+    verdict: FAIL_4_1_2
+    reason: 'SC 4.1.2 Name, role, value (Level A) fails: links_without_accessible_name > 0'
     assert:
     - type: wcag_fail
       fields: {level_rank: 1}
@@ -521,7 +586,7 @@
       fields: {level_rank: 2}
 - name: Fail SC 1.4.4 Resize text (viewport_zoom_disabled)
   salience: 25
-  citation: 'SC 1.4.4 Resize text (Level AA): applies when the audit targets Level AA or higher. Users must be able to zoom text to 200 percent, so viewport_zoom_disabled must be 0.'
+  citation: 'SC 1.4.4 Resize text (Level AA): applies when the audit targets Level AA or higher. The page must not block zoom up to 200 percent, so viewport_zoom_disabled must be 0.'
   when:
     all:
     - {type: wcag, field: target_level_rank, op: '>=', value: 2}
@@ -529,6 +594,19 @@
   action:
     verdict: FAIL_1_4_4
     reason: 'SC 1.4.4 Resize text (Level AA) fails: viewport_zoom_disabled > 0'
+    assert:
+    - type: wcag_fail
+      fields: {level_rank: 2}
+- name: Fail SC 1.4.4 Resize text (text_resize_failures)
+  salience: 25
+  citation: 'SC 1.4.4 Resize text (Level AA): applies when the audit targets Level AA or higher. At 200 percent zoom no text or function may be cut off, overlap or disappear, so text_resize_failures must be 0.'
+  when:
+    all:
+    - {type: wcag, field: target_level_rank, op: '>=', value: 2}
+    - {type: wcag, field: text_resize_failures, op: '>', value: 0}
+  action:
+    verdict: FAIL_1_4_4
+    reason: 'SC 1.4.4 Resize text (Level AA) fails: text_resize_failures > 0'
     assert:
     - type: wcag_fail
       fields: {level_rank: 2}

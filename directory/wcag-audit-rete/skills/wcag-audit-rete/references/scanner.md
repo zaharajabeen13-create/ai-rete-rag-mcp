@@ -3,7 +3,7 @@
 Pass everything inside the fenced block below, unchanged, as the code of one call to the browser's JavaScript tool.
 It is a single expression that returns a JSON string. It makes no network requests, loads no libraries and doesn't change the page.
 
-It returns `url`, `title`, `facts` (counts per field), `media` (every audio/video item, for Step 3), `contrast_not_measured` (text over images or gradients it skipped) and `examples` (up to 5 offending selectors per field).
+It returns `url`, `title`, `facts` (counts per field), `media` (every audio/video item, for Step 3), `contrast_not_measured` (text it skipped because its background can't be read for certain, such as an image or gradient) and `examples` (up to 5 offending selectors per field).
 It measures; it never decides pass or fail.
 
 ```javascript
@@ -104,6 +104,20 @@ It measures; it never decides pass or fail.
     if (el.closest('label')) return false;
     return !(el.getAttribute('title') || '').trim(); // placeholder alone is not a label
   }));
+  // 4.1.2 asks a different question from 1.3.1: is there any name at all? A
+  // field's own text (select options, textarea value) is never its name, so
+  // accName() can't be used. A placeholder does give a text field a name.
+  const TEXT_LIKE = ['text', 'search', 'url', 'tel', 'email', 'password', 'number', 'textarea'];
+  const fieldName = (el) => {
+    const n = byIdText(el.getAttribute('aria-labelledby')) || (el.getAttribute('aria-label') || '').trim();
+    if (n) return n;
+    const l = [...(el.labels || [])].map(text).join(' ').trim();
+    if (l) return l;
+    const t = (el.getAttribute('title') || '').trim();
+    if (t) return t;
+    return TEXT_LIKE.includes((el.type || '').toLowerCase()) ? (el.getAttribute('placeholder') || '').trim() : '';
+  };
+  record('form_fields_without_accessible_name', fields.filter((el) => !fieldName(el)));
 
   // ---- Links & controls -----------------------------------------------
   record('links_without_accessible_name',
@@ -207,21 +221,147 @@ It measures; it never decides pass or fail.
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
   };
   const blend = (fg, bg) => ({ r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a), a: 1 });
-  // Walk up for an opaque background; give up (null) on background images/gradients.
-  const bgOf = (el) => {
-    const stack = [];
+  // ---- What is painted under and over a text ---------------------------
+  // A background can belong to an element, or to its ::before or ::after, which has
+  // no node to walk to. Each part below has one job. What can't be read for certain
+  // (an image, a colour format that parseColor doesn't know, or a panel that meets
+  // only part of the text) gives null, "not measured", never a guess.
+  const num = (v) => parseFloat(v);
+  const off = (v) => !v || v === 'none';
+
+  // These make an element the frame for everything positioned inside it.
+  const frames = (s) =>
+    [s.transform, s.filter, s.backdropFilter, s.perspective, s.translate, s.rotate, s.scale].some((v) => !off(v)) ||
+    /transform|filter|perspective/.test(s.willChange) || /paint|layout|strict|content/.test(s.contain);
+
+  // Layer order: the z-index, where it has any effect, and whether a new stack starts here.
+  const zOf = (n, s) => {
+    const p = n.parentElement;
+    const counts = s.position !== 'static' || (p && /flex|grid/.test(getComputedStyle(p).display));
+    return counts && s.zIndex !== 'auto' ? num(s.zIndex) : null;
+  };
+  const stacks = (n, s) =>
+    n === document.documentElement || zOf(n, s) !== null || frames(s) ||
+    s.position === 'fixed' || s.position === 'sticky' || num(s.opacity) < 1 ||
+    s.isolation === 'isolate' || s.mixBlendMode !== 'normal' || !off(s.clipPath) || !off(s.maskImage) ||
+    /opacity|isolation|clip-path|mask/.test(s.willChange);
+
+  // Where a positioned panel's offsets are counted from, or null if that is scaled or turned.
+  const originOf = (n, fixed) => {
+    for (let a = n; a; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      if (!frames(s) && (fixed || s.position === 'static')) continue;
+      const r = a.getBoundingClientRect();
+      if (a.offsetWidth && Math.max(Math.abs(r.width - a.offsetWidth), Math.abs(r.height - a.offsetHeight)) > 1) return null;
+      const scrolls = a !== document.documentElement && a !== document.body;
+      return { x: r.x + a.clientLeft - (scrolls ? a.scrollLeft : 0), y: r.y + a.clientTop - (scrolls ? a.scrollTop : 0) };
+    }
+    return fixed ? { x: 0, y: 0 } : { x: -window.scrollX, y: -window.scrollY };
+  };
+
+  // Panel finder: a ::before or ::after that is painted and taken out of the flow. One
+  // that stays in the flow has a place of its own beside the text, so it is left out.
+  const panelOf = (n, which) => {
+    const s = getComputedStyle(n, which);
+    if (off(s.content) || s.content === 'normal' || s.display === 'none' || s.visibility !== 'visible') return null;
+    if (s.position !== 'absolute' && s.position !== 'fixed') return null;
+    const c = parseColor(s.backgroundColor), plain = off(s.backgroundImage);
+    const strength = num(s.opacity) * (plain && c ? c.a : 1);
+    if (!strength || (!plain && strength < 0.05)) return null; // see-through, or a faint texture
+    const m = off(s.transform) ? [1, 0, 0, 1, 0, 0] : ((s.transform.match(/^matrix\(([^)]+)\)/) || [])[1] || '').split(',').map(num);
+    if (m[0] === 0 || m[3] === 0) return null; // squashed flat, as panels that wait for a hover are
+    const panel = { z: s.zIndex === 'auto' ? 0 : num(s.zIndex), colour: null, rect: null };
+    const clear = off(s.clipPath) && off(s.maskImage) && off(s.filter) && s.mixBlendMode === 'normal';
+    if (plain && c && clear) panel.colour = { ...c, a: strength };
+    const from = originOf(n, s.position === 'fixed');
+    const upright = m.length === 6 && !m[1] && !m[2] && m[0] > 0 && m[3] > 0 && off(s.translate) && off(s.rotate) && off(s.scale);
+    if (!from || !upright) return panel;
+    const size = (main, edges) => num(s[main]) + (s.boxSizing === 'border-box' ? 0 : edges.reduce((sum, k) => sum + num(s[k]), 0));
+    const w = size('width', ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']);
+    const h = size('height', ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth']);
+    const [ox, oy] = s.transformOrigin.split(' ').map(num);
+    const x = from.x + num(s.left) + num(s.marginLeft) + ox * (1 - m[0]) + m[4];
+    const y = from.y + num(s.getPropertyValue('top')) + num(s.marginTop) + oy * (1 - m[3]) + m[5];
+    const spill = 3 * (num((s.filter.match(/blur\(([\d.]+)px/) || [])[1]) || 0); // a blur paints past its own box
+    if (Number.isFinite(x + y + w + h)) panel.rect = { x: x - spill * m[0], y: y - spill * m[3], w: (w + 2 * spill) * m[0], h: (h + 2 * spill) * m[3] };
+    return panel;
+  };
+  const found = new Map();
+  const panelsOf = (n) => {
+    if (!found.has(n)) found.set(n, [panelOf(n, '::before'), panelOf(n, '::after')]);
+    return found.get(n);
+  };
+
+  // How much of the text meets the panel: 'all', 'part' or '' (beside it, or too thin to hold a letter).
+  const overlap = ({ rect: p }, t) => {
+    if (!p) return 'part';
+    const w = Math.min(p.x + p.w, t.x + t.width) - Math.max(p.x, t.x);
+    const h = Math.min(p.y + p.h, t.y + t.height) - Math.max(p.y, t.y);
+    if (w > 0 && h > 0 && w >= t.width - 1 && h >= t.height - 1) return 'all';
+    return w < 8 || h < 8 ? '' : 'part';
+  };
+
+  // Background reader: walk up from the text and keep what is painted in the current
+  // stack in order, top layer first. Levels follow the painting order of CSS: negative
+  // z-index, then content in the flow, then positioned content from 0 upwards.
+  const FLOW = -0.5;
+  const paintOf = (el, t) => {
+    const under = [], over = [];
+    let pile = [{ level: FLOW, text: true }];
+    const put = (level, colour, last) => {
+      const i = pile.findIndex((q) => (last ? q.level <= level : q.level < level));
+      pile.splice(i < 0 ? pile.length : i, 0, { level, colour });
+    };
     for (let n = el; n; n = n.parentElement) {
       const s = getComputedStyle(n);
-      if (s.backgroundImage && s.backgroundImage !== 'none') return null;
-      const c = parseColor(s.backgroundColor);
-      if (c && c.a > 0) { stack.push(c); if (c.a >= 1) break; }
+      panelsOf(n).forEach((p, i) => {
+        const how = p ? overlap(p, t) : '';
+        if (how) put(p.z, how === 'all' ? p.colour : null, i === 1); // ::after is painted last
+      });
+      const c = off(s.backgroundImage) ? parseColor(s.backgroundColor) : null; // null: an image, or a colour format it can't read
+      const painted = !c || c.a > 0;
+      if (!stacks(n, s)) {
+        const level = s.position === 'static' ? FLOW : 0;
+        for (const q of pile) if (q.level === FLOW) q.level = level;
+        if (painted) put(level, c);
+        continue;
+      }
+      if (painted) pile.push({ colour: c });
+      const at = pile.findIndex((q) => q.text);
+      for (const { colour } of pile.slice(0, at).reverse()) {
+        if (!colour || colour.a >= 1) return null; // unreadable, or the text is hidden
+        over.push(colour);
+      }
+      for (const { colour } of pile.slice(at + 1)) {
+        if (under.some((u) => u.a >= 1)) break;
+        if (!colour) return null;
+        under.push(colour);
+      }
+      pile = [{ level: zOf(n, s) || 0, text: true }];
     }
-    let out = { r: 255, g: 255, b: 255, a: 1 };
-    for (let i = stack.length - 1; i >= 0; i--) out = blend(stack[i], out);
-    return out;
+    const page = { r: 255, g: 255, b: 255, a: 1 };
+    return { backdrop: under.reduceRight((below, c) => blend(c, below), page), over };
   };
+
   const contrastFail = [], enhancedFail = [];
   let contrastUnknown = 0;
+  const measureText = (el, s, box, alpha = 1) => {
+    let fg = parseColor(s.color);
+    const paint = paintOf(el, box);
+    if (!fg || !paint) { contrastUnknown++; return; }
+    let bg = paint.backdrop;
+    fg.a *= alpha;
+    if (fg.a < 1) fg = blend(fg, bg);
+    for (const c of paint.over) { fg = blend(c, fg); bg = blend(c, bg); }
+    const L1 = lum(fg), L2 = lum(bg);
+    const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+    const px = parseFloat(s.fontSize);
+    const bold = parseInt(s.fontWeight, 10) >= 700;
+    const large = px >= 24 || (bold && px >= 18.66);
+    if (ratio < (large ? 3 : 4.5)) contrastFail.push(el);
+    if (ratio < (large ? 4.5 : 7)) enhancedFail.push(el);
+  };
+  const boxOf = (t) => { const g = document.createRange(); g.selectNodeContents(t); return g.getBoundingClientRect(); };
   const seen = new Set();
   const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
@@ -231,18 +371,14 @@ It measures; it never decides pass or fail.
     if (!el || seen.has(el) || !visible(el) || el.closest('script,style,noscript,[aria-hidden="true"]')) continue;
     seen.add(el);
     if (el.closest('button:disabled,input:disabled,[aria-disabled="true"]')) continue; // inactive UI exempt
-    const s = getComputedStyle(el);
-    let fg = parseColor(s.color);
-    const bg = bgOf(el);
-    if (!fg || !bg) { contrastUnknown++; continue; }
-    if (fg.a < 1) fg = blend(fg, bg);
-    const L1 = lum(fg), L2 = lum(bg);
-    const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
-    const px = parseFloat(s.fontSize);
-    const bold = parseInt(s.fontWeight, 10) >= 700;
-    const large = px >= 24 || (bold && px >= 18.66);
-    if (ratio < (large ? 3 : 4.5)) contrastFail.push(el);
-    if (ratio < (large ? 4.5 : 7)) enhancedFail.push(el);
+    measureText(el, getComputedStyle(el), boxOf(t));
+  }
+  // A placeholder is text too, but it lives in an attribute, so the walker misses it.
+  for (const el of fields) {
+    if (!TEXT_LIKE.includes((el.type || '').toLowerCase()) || el.value || el.disabled) continue;
+    if (!(el.getAttribute('placeholder') || '').trim()) continue;
+    const s = getComputedStyle(el, '::placeholder');
+    measureText(el, s, rect(el), parseFloat(s.opacity) || 1);
   }
   record('text_contrast_failures', contrastFail);
   record('enhanced_contrast_failures', enhancedFail);

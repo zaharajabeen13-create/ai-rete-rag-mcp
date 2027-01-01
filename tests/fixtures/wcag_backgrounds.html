@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+  Every data-case is one text. data-expect is what a person sees on screen, checked
+  against real pixels when the case was written:
+    pass = at least 4.5:1, fail = below it, ask = can't be read from the styles for certain.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backgrounds painted by elements, ::before and ::after</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; font: 19px/1.5 Arial, sans-serif; color: #000; background: #fff }
+  .c { width: 360px; margin: 0 0 16px; padding: 12px 20px }
+  .c::before, .c::after, #menu ul::before { content: none; position: absolute; inset: 0 }
+
+  #plain-pale { color: #aaa }
+  #plain-dark { color: #333 }
+
+  /* The phone menu of the GOV.UK Design System: a white panel, blue links, a blue bar. */
+  #menu { position: relative; z-index: 0; background: #1d70b8 }
+  #menu ul { position: relative; margin: 0; padding: 12px 0; list-style: none }
+  #menu ul::before { content: ""; inset: auto; top: 0; left: -20px; width: 360px; height: 100%; z-index: -1; background: #fff }
+  #menu a { color: #1a65a6 }
+
+  #pale-on-panel, #white-on-dark { position: relative; isolation: isolate }
+  #pale-on-panel::before { content: ""; z-index: -1; background: #fff }
+  #pale-on-panel { color: #bbb; background: #0b0c0c }
+  #white-on-dark::after { content: ""; z-index: -1; background: #0b0c0c }
+  #white-on-dark { color: #fff }
+
+  /* No new stack here, so the panel is hidden behind the element's own background. */
+  #panel-hidden { position: relative; background: #1d70b8; color: #fff }
+  #panel-hidden::before { content: ""; z-index: -1; background: #fff }
+
+  /* z-index has no effect on a static element, even when a transform starts a new stack. */
+  #z-ignored { position: relative; background: #aaa }
+  #z-ignored::before { content: ""; z-index: 1; background: rgba(255, 255, 255, .9) }
+  #z-ignored p { margin: 0; z-index: 1; transform: translateX(0); color: #333 }
+
+  #half-clear { position: relative; z-index: 0; color: #fff }
+  #half-clear::before { content: ""; z-index: -1; background: #000; opacity: .5 }
+
+  /* A full-width strip, centred with translate. */
+  #strip { position: relative; z-index: 0; color: #fff }
+  #strip::before { content: ""; inset: auto; top: 0; left: 50%; width: 400px; height: 100%; transform: translateX(-50%); z-index: -1; background: #1d70b8 }
+
+  /* Squashed flat until a hover. */
+  #waiting { position: relative; z-index: 0; color: #1a65a6 }
+  #waiting::before { content: ""; z-index: -1; background: #1a65a6; transform: scaleX(0) }
+
+  /* Lines and side panels are not backgrounds. */
+  #underline a { position: relative; color: #1a65a6; text-decoration: none }
+  #underline a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: #1a65a6 }
+  #beside { position: relative; z-index: 0; padding-left: 60px }
+  #beside::before { content: ""; inset: auto; left: 0; top: 0; width: 44px; height: 100%; z-index: -1; background: #0b0c0c }
+
+  /* Something pale over the text. */
+  #veiled { position: relative; color: #767676 }
+  #veiled::after { content: ""; background: rgba(255, 255, 255, .6) }
+  #veiled p { margin: 0; background: #fff }
+
+  #gradient { position: relative; z-index: 0; color: #fff }
+  #gradient::before { content: ""; z-index: -1; background: linear-gradient(#000, #333) }
+  #half-covered { position: relative; z-index: 0; color: #0b0c0c }
+  #half-covered::before { content: ""; inset: auto; left: 0; top: 0; width: 90px; height: 100%; z-index: -1; background: #0b0c0c }
+  #new-format { color: #fff; background: oklch(0.2 0.04 260) }
+  #squashed { transform: scaleY(.9) }
+  #squashed p { position: relative; z-index: 0; margin: 0; color: #fff }
+  #squashed p::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0b0c0c }
+  /* A blur paints past its own box, here onto the text above it. */
+  #glow { position: relative; color: #767676 }
+  #glow::after { content: ""; inset: auto; left: 0; top: 100%; width: 100%; height: 40px; background: #0b0c0c; filter: blur(12px) }
+  #turned { position: relative; z-index: 0; color: #fff }
+  #turned::before { content: ""; z-index: -1; background: #0b0c0c; transform: skewX(-12deg) }
+</style>
+</head>
+<body>
+<main>
+  <div class="c" id="plain-pale" data-case data-expect="fail">Pale text, no panel</div>
+  <div class="c" id="plain-dark" data-case data-expect="pass">Dark text, no panel</div>
+  <div class="c" id="menu" data-case data-expect="pass"><ul><li><a href="#menu">Get started overview</a></li></ul></div>
+  <div class="c" id="pale-on-panel" data-case data-expect="fail">Pale text on a white panel</div>
+  <div class="c" id="white-on-dark" data-case data-expect="pass">White text on a dark panel</div>
+  <div class="c" id="panel-hidden" data-case data-expect="pass">White text on blue</div>
+  <div class="c" id="z-ignored" data-case data-expect="fail"><p>Text under a white veil</p></div>
+  <div class="c" id="half-clear" data-case data-expect="fail">White text on a grey panel</div>
+  <div class="c" id="strip" data-case data-expect="pass">White text on a blue strip</div>
+  <div class="c" id="waiting" data-case data-expect="pass">Blue text, panel not shown yet</div>
+  <div class="c" id="underline" data-case data-expect="pass"><a href="#underline">Link with a drawn underline</a></div>
+  <div class="c" id="beside" data-case data-expect="pass">Text beside a dark panel</div>
+  <div class="c" id="veiled" data-case data-expect="fail"><p>Text under a pale overlay</p></div>
+  <div class="c" id="gradient" data-case data-expect="ask">White text on a gradient</div>
+  <div class="c" id="half-covered" data-case data-expect="ask">Text half on a dark panel</div>
+  <div class="c" id="new-format" data-case data-expect="ask">White on a newer colour format</div>
+  <div class="c" id="squashed" data-case data-expect="ask"><p>White text in a squashed box</p></div>
+  <div class="c" id="turned" data-case data-expect="ask">White text on a slanted panel</div>
+  <div class="c" id="glow" data-case data-expect="ask">Grey text above a dark glow</div>
+</main>
+</body>
+</html>

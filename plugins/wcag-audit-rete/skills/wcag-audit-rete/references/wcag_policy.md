@@ -23,21 +23,26 @@ Plain-language restatement of WCAG 2.2 success criteria used by the wcag-audit-r
 - SC 2.2.2 Pause, stop, hide: Moving, blinking or auto-updating content lasting over 5 seconds must be pausable, so auto_moving_content_without_pause must be 0.
 - SC 2.3.1 Three flashes or below threshold: Nothing may flash more than three times per second above the flash thresholds, so flashing_content_over_threshold must be 0.
 - SC 2.4.1 Bypass blocks: Pages must offer a way to skip repeated blocks (skip link or landmarks), so missing_bypass_mechanism must be 0.
-- SC 2.4.2 Page titled: Every page must have a descriptive title, so page_missing_title must be 0.
+- SC 2.4.2 Page titled: Every page must have a title, so page_missing_title must be 0.
+- SC 2.4.2 Page titled: Each page title must describe the page's topic or purpose, so page_title_not_descriptive must be 0.
 - SC 2.4.3 Focus order: Keyboard focus must move in an order that keeps meaning and operability, so focus_order_failures must be 0.
-- SC 2.4.4 Link purpose (in context): Every link must have an accessible name describing its purpose, so links_without_accessible_name must be 0.
+- SC 2.4.4 Link purpose (in context): Every link must have an accessible name, so links_without_accessible_name must be 0.
+- SC 2.4.4 Link purpose (in context): Each link's purpose must be clear from its text, or from its text and the sentence, list item, table cell or heading it belongs to, so link_purpose_unclear must be 0.
 - SC 2.5.1 Pointer gestures: Multipoint or path-based gestures must have a single-pointer alternative, so path_gestures_without_alternative must be 0.
 - SC 2.5.2 Pointer cancellation: Single-pointer actions must not complete on the down-event without a way to abort or undo, so down_event_activation must be 0.
 - SC 2.5.3 Label in name: A control's accessible name must contain its visible label text, so label_not_in_accessible_name must be 0.
 - SC 2.5.4 Motion actuation: Functions triggered by device motion must have a UI alternative and be possible to disable, so motion_actuation_without_alternative must be 0.
 - SC 3.1.1 Language of page: Every page must declare its default human language, so page_missing_lang must be 0.
+- SC 3.1.1 Language of page: The declared language must match the main language of the page's text, so page_lang_incorrect must be 0.
 - SC 3.2.1 On focus: Receiving focus must not change the context, so context_change_on_focus must be 0.
 - SC 3.2.2 On input: Changing a setting must not change the context unless the user was told beforehand, so context_change_on_input must be 0.
 - SC 3.2.6 Consistent help: Help mechanisms repeated across pages must appear in the same relative order, so inconsistent_help_location must be 0.
 - SC 3.3.1 Error identification: Detected input errors must be identified and described to the user in text, so errors_not_identified_in_text must be 0.
 - SC 3.3.2 Labels or instructions: Inputs must have labels or instructions, including required formats, so inputs_without_instructions must be 0.
 - SC 3.3.7 Redundant entry: Information already entered in the same process must be auto-filled or selectable, so redundant_entry_required must be 0.
-- SC 4.1.2 Name, role, value: Every interactive control must expose an accessible name and role, so controls_without_accessible_name must be 0.
+- SC 4.1.2 Name, role, value: Every button, widget and embedded frame must expose an accessible name and role, so controls_without_accessible_name must be 0.
+- SC 4.1.2 Name, role, value: Every form field must expose an accessible name, so form_fields_without_accessible_name must be 0.
+- SC 4.1.2 Name, role, value: Every link must expose an accessible name, so links_without_accessible_name must be 0.
 - SC 4.1.2 Name, role, value: Custom controls must expose their states and values (expanded, selected, checked) to assistive technology, so custom_control_state_not_exposed must be 0.
 
 ## Level AA
@@ -47,7 +52,8 @@ Plain-language restatement of WCAG 2.2 success criteria used by the wcag-audit-r
 - SC 1.3.4 Orientation: Content must not be locked to portrait or landscape unless essential, so orientation_locked must be 0.
 - SC 1.3.5 Identify input purpose: Inputs that collect the user's own personal data must declare their purpose (autocomplete), so inputs_missing_autocomplete must be 0.
 - SC 1.4.3 Contrast (minimum): Text must have a contrast ratio of at least 4.5:1 (3:1 for large text), so text_contrast_failures must be 0.
-- SC 1.4.4 Resize text: Users must be able to zoom text to 200 percent, so viewport_zoom_disabled must be 0.
+- SC 1.4.4 Resize text: The page must not block zoom up to 200 percent, so viewport_zoom_disabled must be 0.
+- SC 1.4.4 Resize text: At 200 percent zoom no text or function may be cut off, overlap or disappear, so text_resize_failures must be 0.
 - SC 1.4.5 Images of text: Text must be real text, not images of text, unless customizable or essential, so images_of_text must be 0.
 - SC 1.4.10 Reflow: Content must reflow at 320 CSS pixels wide without two-dimensional scrolling, so reflow_failures must be 0.
 - SC 1.4.11 Non-text contrast: UI components and meaningful graphics must have at least 3:1 contrast, so non_text_contrast_failures must be 0.

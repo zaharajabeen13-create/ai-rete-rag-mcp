@@ -37,21 +37,26 @@ CRITERIA = [
  ("2.2.2","Pause, stop, hide","A","auto_moving_content_without_pause","review","Moving, blinking or auto-updating content lasting over 5 seconds must be pausable, so auto_moving_content_without_pause must be 0."),
  ("2.3.1","Three flashes or below threshold","A","flashing_content_over_threshold","manual","Nothing may flash more than three times per second above the flash thresholds, so flashing_content_over_threshold must be 0."),
  ("2.4.1","Bypass blocks","A","missing_bypass_mechanism","auto","Pages must offer a way to skip repeated blocks (skip link or landmarks), so missing_bypass_mechanism must be 0."),
- ("2.4.2","Page titled","A","page_missing_title","auto","Every page must have a descriptive title, so page_missing_title must be 0."),
+ ("2.4.2","Page titled","A","page_missing_title","auto","Every page must have a title, so page_missing_title must be 0."),
+ ("2.4.2","Page titled","A","page_title_not_descriptive","manual","Each page title must describe the page's topic or purpose, so page_title_not_descriptive must be 0."),
  ("2.4.3","Focus order","A","focus_order_failures","manual","Keyboard focus must move in an order that keeps meaning and operability, so focus_order_failures must be 0."),
- ("2.4.4","Link purpose (in context)","A","links_without_accessible_name","auto","Every link must have an accessible name describing its purpose, so links_without_accessible_name must be 0."),
+ ("2.4.4","Link purpose (in context)","A","links_without_accessible_name","auto","Every link must have an accessible name, so links_without_accessible_name must be 0."),
+ ("2.4.4","Link purpose (in context)","A","link_purpose_unclear","manual","Each link's purpose must be clear from its text, or from its text and the sentence, list item, table cell or heading it belongs to, so link_purpose_unclear must be 0."),
  ("2.5.1","Pointer gestures","A","path_gestures_without_alternative","manual","Multipoint or path-based gestures must have a single-pointer alternative, so path_gestures_without_alternative must be 0."),
  ("2.5.2","Pointer cancellation","A","down_event_activation","manual","Single-pointer actions must not complete on the down-event without a way to abort or undo, so down_event_activation must be 0."),
  ("2.5.3","Label in name","A","label_not_in_accessible_name","review","A control's accessible name must contain its visible label text, so label_not_in_accessible_name must be 0."),
  ("2.5.4","Motion actuation","A","motion_actuation_without_alternative","manual","Functions triggered by device motion must have a UI alternative and be possible to disable, so motion_actuation_without_alternative must be 0."),
  ("3.1.1","Language of page","A","page_missing_lang","auto","Every page must declare its default human language, so page_missing_lang must be 0."),
+ ("3.1.1","Language of page","A","page_lang_incorrect","manual","The declared language must match the main language of the page's text, so page_lang_incorrect must be 0."),
  ("3.2.1","On focus","A","context_change_on_focus","manual","Receiving focus must not change the context, so context_change_on_focus must be 0."),
  ("3.2.2","On input","A","context_change_on_input","manual","Changing a setting must not change the context unless the user was told beforehand, so context_change_on_input must be 0."),
  ("3.2.6","Consistent help","A","inconsistent_help_location","manual","Help mechanisms repeated across pages must appear in the same relative order, so inconsistent_help_location must be 0."),
  ("3.3.1","Error identification","A","errors_not_identified_in_text","manual","Detected input errors must be identified and described to the user in text, so errors_not_identified_in_text must be 0."),
  ("3.3.2","Labels or instructions","A","inputs_without_instructions","manual","Inputs must have labels or instructions, including required formats, so inputs_without_instructions must be 0."),
  ("3.3.7","Redundant entry","A","redundant_entry_required","manual","Information already entered in the same process must be auto-filled or selectable, so redundant_entry_required must be 0."),
- ("4.1.2","Name, role, value","A","controls_without_accessible_name","auto","Every interactive control must expose an accessible name and role, so controls_without_accessible_name must be 0."),
+ ("4.1.2","Name, role, value","A","controls_without_accessible_name","auto","Every button, widget and embedded frame must expose an accessible name and role, so controls_without_accessible_name must be 0."),
+ ("4.1.2","Name, role, value","A","form_fields_without_accessible_name","auto","Every form field must expose an accessible name, so form_fields_without_accessible_name must be 0."),
+ ("4.1.2","Name, role, value","A","links_without_accessible_name","auto","Every link must expose an accessible name, so links_without_accessible_name must be 0."),
  ("4.1.2","Name, role, value","A","custom_control_state_not_exposed","manual","Custom controls must expose their states and values (expanded, selected, checked) to assistive technology, so custom_control_state_not_exposed must be 0."),
  # ---- Level AA ------------------------------------------------------------
  ("1.2.4","Captions (live)","AA","live_video_without_captions","manual","Every live video with audio must have real-time captions, so live_video_without_captions must be 0."),
@@ -59,7 +64,8 @@ CRITERIA = [
  ("1.3.4","Orientation","AA","orientation_locked","manual","Content must not be locked to portrait or landscape unless essential, so orientation_locked must be 0."),
  ("1.3.5","Identify input purpose","AA","inputs_missing_autocomplete","review","Inputs that collect the user's own personal data must declare their purpose (autocomplete), so inputs_missing_autocomplete must be 0."),
  ("1.4.3","Contrast (minimum)","AA","text_contrast_failures","auto","Text must have a contrast ratio of at least 4.5:1 (3:1 for large text), so text_contrast_failures must be 0."),
- ("1.4.4","Resize text","AA","viewport_zoom_disabled","auto","Users must be able to zoom text to 200 percent, so viewport_zoom_disabled must be 0."),
+ ("1.4.4","Resize text","AA","viewport_zoom_disabled","auto","The page must not block zoom up to 200 percent, so viewport_zoom_disabled must be 0."),
+ ("1.4.4","Resize text","AA","text_resize_failures","manual","At 200 percent zoom no text or function may be cut off, overlap or disappear, so text_resize_failures must be 0."),
  ("1.4.5","Images of text","AA","images_of_text","manual","Text must be real text, not images of text, unless customizable or essential, so images_of_text must be 0."),
  ("1.4.10","Reflow","AA","reflow_failures","manual","Content must reflow at 320 CSS pixels wide without two-dimensional scrolling, so reflow_failures must be 0."),
  ("1.4.11","Non-text contrast","AA","non_text_contrast_failures","manual","UI components and meaningful graphics must have at least 3:1 contrast, so non_text_contrast_failures must be 0."),
@@ -124,8 +130,14 @@ def in_scope(target_level):
 
 
 def _check():
+    # One measured fact may fail more than one criterion (a link with no name
+    # fails 2.4.4 and 4.1.2), but a criterion lists each fact once and a fact
+    # is always measured the same way.
+    pairs = [(c[0], c[3]) for c in CRITERIA]
+    assert len(pairs) == len(set(pairs)), "criterion lists the same fact twice"
     fields = [c[3] for c in CRITERIA]
-    assert len(fields) == len(set(fields)), "duplicate fact field"
+    for f in set(fields):
+        assert len({c[4] for c in CRITERIA if c[3] == f}) == 1, f"{f}: mixed methods"
     for lvl, n in TOTAL_SC.items():
         got = len({c[0] for c in in_scope(lvl)})
         assert got == n, f"Level {lvl}: {got} distinct SCs, expected {n}"
@@ -154,13 +166,16 @@ FIXES = {
     "flashing_content_over_threshold": "Remove flashes faster than three per second, or keep them below the general and red flash thresholds.",
     "missing_bypass_mechanism": "Add a 'Skip to content' link and a <main> landmark.",
     "page_missing_title": "Give each page a unique, descriptive <title>.",
+    "page_title_not_descriptive": "Rewrite the <title> so it names the page's topic first, then the site.",
     "focus_order_failures": "Remove positive tabindex values and keep DOM order logical; move focus into opened dialogs and back on close.",
     "links_without_accessible_name": "Give icon/image links text via alt, aria-label or visually hidden text.",
+    "link_purpose_unclear": "Say where the link goes ('Read the refund policy', not 'Click here'), or tie it to its heading with aria-describedby.",
     "path_gestures_without_alternative": "Offer buttons (e.g. +/- for zoom, arrows for carousels) alongside swipe or pinch gestures.",
     "down_event_activation": "Trigger actions on click/pointerup, not mousedown/pointerdown.",
     "label_not_in_accessible_name": "Make aria-label start with (or include) the visible label text, or drop aria-label.",
     "motion_actuation_without_alternative": "Provide a button alternative to shake/tilt actions and a setting to disable motion input.",
     "page_missing_lang": "Set <html lang=\"..\"> to the page language.",
+    "page_lang_incorrect": "Correct <html lang=\"..\"> so it matches the language the page is written in.",
     "context_change_on_focus": "Don't open windows, submit forms or move focus when an element merely receives focus.",
     "context_change_on_input": "Don't navigate or submit on select/checkbox change; use an explicit submit button.",
     "inconsistent_help_location": "Keep contact/help links in the same place and order on every page.",
@@ -168,6 +183,7 @@ FIXES = {
     "inputs_without_instructions": "State required fields and formats (e.g. date format) in visible text.",
     "redundant_entry_required": "Auto-fill previously entered information or offer 'same as above'.",
     "controls_without_accessible_name": "Name icon buttons, custom player controls and iframes (title attribute).",
+    "form_fields_without_accessible_name": "Give every field a <label for>, aria-labelledby or aria-label so assistive technology can announce it.",
     "custom_control_state_not_exposed": "Expose state with aria-expanded, aria-selected, aria-checked, aria-pressed or native elements.",
     "live_video_without_captions": "Provide real-time (CART or live-caption) captions for live streams.",
     "prerecorded_video_without_audio_description": "Add a <track kind=\"descriptions\">, a described version, or narrate key visuals in the main audio.",
@@ -175,6 +191,7 @@ FIXES = {
     "inputs_missing_autocomplete": "Add autocomplete tokens (name, email, tel, street-address, ...) to personal-data fields.",
     "text_contrast_failures": "Raise text contrast to 4.5:1 (3:1 for large text).",
     "viewport_zoom_disabled": "Remove user-scalable=no and any maximum-scale below 2 from the viewport meta tag.",
+    "text_resize_failures": "Use relative units and flexible containers so nothing is cut off, overlaps or disappears at 200% zoom.",
     "images_of_text": "Replace images of text with styled HTML text.",
     "reflow_failures": "Use responsive layout so content fits 320 CSS px without horizontal scrolling.",
     "non_text_contrast_failures": "Give UI component borders, focus rings and meaningful icons 3:1 contrast.",
