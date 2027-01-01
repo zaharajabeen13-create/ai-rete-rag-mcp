@@ -68,6 +68,9 @@
   #squashed { transform: scaleY(.9) }
   #squashed p { position: relative; z-index: 0; margin: 0; color: #fff }
   #squashed p::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0b0c0c }
+  /* A blur paints past its own box, here onto the text above it. */
+  #glow { position: relative; color: #767676 }
+  #glow::after { content: ""; inset: auto; left: 0; top: 100%; width: 100%; height: 40px; background: #0b0c0c; filter: blur(12px) }
   #turned { position: relative; z-index: 0; color: #fff }
   #turned::before { content: ""; z-index: -1; background: #0b0c0c; transform: skewX(-12deg) }
 </style>
@@ -92,6 +95,7 @@
   <div class="c" id="new-format" data-case data-expect="ask">White on a newer colour format</div>
   <div class="c" id="squashed" data-case data-expect="ask"><p>White text in a squashed box</p></div>
   <div class="c" id="turned" data-case data-expect="ask">White text on a slanted panel</div>
+  <div class="c" id="glow" data-case data-expect="ask">Grey text above a dark glow</div>
 </main>
 </body>
 </html>

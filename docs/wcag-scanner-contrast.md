@@ -51,7 +51,7 @@ word, in `plugins/` (a script) and `directory/` (text in `scanner.md`).
 | A colour under all of the text, solid or see-through | Measured |
 | A see-through colour over all of the text | Measured, with the colour over both text and background |
 | A picture, a gradient, or a colour in a newer format such as `oklch()` | Not measured |
-| A panel under part of the text, or one that is turned, blurred or clipped | Not measured |
+| A panel under part of the text, one that is turned or clipped, or a blur that reaches the text | Not measured |
 | A line, a side bar or a panel beside the text | Ignored |
 | A panel that is hidden, fully see-through or squashed flat | Ignored |
 | A picture texture fainter than 5% | Ignored, though it can tip a borderline ratio |

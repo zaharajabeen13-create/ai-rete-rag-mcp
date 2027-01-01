@@ -67,6 +67,10 @@ Links may stay in the plugin's README and in the link fields of `plugin.json`,
 as long as no other text names those files or fields. The report names a file
 and a category, not the words.
 
+Code in `scanner.md` counts as text, and a property name can read like a web
+address. 0.2.6 replaced `el.id`, `el.name` and `r.top` for that reason. Avoid
+properties that end like one, such as `.bg`, and use `getAttribute('id')` or `r.y`.
+
 Don't write "Claude plugin" in the plugin's README. It reads like the
 `claude plugin` command, and it is the likely reason 0.2.4 to 0.2.7 were refused
 under "README.md (install)" although the file never says "install". The

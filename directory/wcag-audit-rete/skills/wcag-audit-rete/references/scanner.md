@@ -282,7 +282,8 @@ It measures; it never decides pass or fail.
     const [ox, oy] = s.transformOrigin.split(' ').map(num);
     const x = from.x + num(s.left) + num(s.marginLeft) + ox * (1 - m[0]) + m[4];
     const y = from.y + num(s.getPropertyValue('top')) + num(s.marginTop) + oy * (1 - m[3]) + m[5];
-    if (Number.isFinite(x + y + w + h)) panel.rect = { x, y, w: w * m[0], h: h * m[3] };
+    const spill = 3 * (num((s.filter.match(/blur\(([\d.]+)px/) || [])[1]) || 0); // a blur paints past its own box
+    if (Number.isFinite(x + y + w + h)) panel.rect = { x: x - spill * m[0], y: y - spill * m[3], w: (w + 2 * spill) * m[0], h: (h + 2 * spill) * m[3] };
     return panel;
   };
   const found = new Map();
@@ -339,7 +340,7 @@ It measures; it never decides pass or fail.
       pile = [{ level: zOf(n, s) || 0, text: true }];
     }
     const page = { r: 255, g: 255, b: 255, a: 1 };
-    return { bg: under.reduceRight((below, c) => blend(c, below), page), over };
+    return { backdrop: under.reduceRight((below, c) => blend(c, below), page), over };
   };
 
   const contrastFail = [], enhancedFail = [];
@@ -348,7 +349,7 @@ It measures; it never decides pass or fail.
     let fg = parseColor(s.color);
     const paint = paintOf(el, box);
     if (!fg || !paint) { contrastUnknown++; return; }
-    let bg = paint.bg;
+    let bg = paint.backdrop;
     fg.a *= alpha;
     if (fg.a < 1) fg = blend(fg, bg);
     for (const c of paint.over) { fg = blend(c, fg); bg = blend(c, bg); }
