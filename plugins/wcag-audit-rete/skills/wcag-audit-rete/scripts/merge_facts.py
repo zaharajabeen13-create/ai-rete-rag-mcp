@@ -51,7 +51,7 @@ for k, v in scanned.items():
     m = METHOD.get(k)
     if m == "auto" and seen_on[k] == len(a.scan):
         if k in CONTRAST and v == 0 and unmeasured:
-            notes[k] = f"Scanner found 0, but {unmeasured} text element(s) over images/gradients were not measured; review them visually."
+            notes[k] = f"Scanner found 0, but {unmeasured} text element(s) were not measured, because the background is an image, a gradient or a panel under part of the text; review them visually."
             continue
         facts[k], sources[k] = v, "wcag_scan.js"
     elif m == "review":

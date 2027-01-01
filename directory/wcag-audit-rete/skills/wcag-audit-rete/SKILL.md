@@ -71,7 +71,7 @@ Use the browser tools in this session. For each page:
 
 For an HTML file the user attached, or a build served on localhost, open it in the browser the same way (if the browser can't open it, say so and ask for a page address it can reach) and run the same scanner.
 
-The scanner measures (`auto`): title, lang, zoom lock, bypass blocks, missing alt on visible images, form labels, names of form fields, links and controls (incl. untitled iframes), empty headings, target sizes (with the 2.5.8 spacing exception), and text contrast including placeholders (it skips text over images and gradients and reports how many in `contrast_not_measured`; while that's above 0, a contrast count of 0 stays not tested until you check those visually). It also finds candidates (`review`) for click-only elements, autoplaying sound, moving media, aria-labels that don't contain the visible label, personal-data inputs without autocomplete, and meta refresh. Everything else is manual.
+The scanner measures (`auto`): title, lang, zoom lock, bypass blocks, missing alt on visible images, form labels, names of form fields, links and controls (incl. untitled iframes), empty headings, target sizes (with the 2.5.8 spacing exception), and text contrast including placeholders (it reads colours painted by elements and by their `::before` and `::after`; it skips text over images and gradients, or only partly over a coloured panel, and reports how many in `contrast_not_measured`; while that's above 0, a contrast count of 0 stays not tested until you check those visually). It also finds candidates (`review`) for click-only elements, autoplaying sound, moving media, aria-labels that don't contain the visible label, personal-data inputs without autocomplete, and meta refresh. Everything else is manual.
 
 ## Step 3 — Inspect audio and video (the media part)
 
@@ -187,5 +187,5 @@ When the report is for an auditor or a client, add for each problem its severity
 - Report CONFORMANT only when the engine returns it and `missing_parameters` is empty. Even then, say an AI-run audit is a baseline, not a certification or legal opinion, and doesn't replace testing with screen readers and disabled users.
 - Always state coverage ("N of 55 criteria tested") next to the verdict, in chat and in the report.
 - For ADA, EN 301 549, Section 508 or GIGW requests, say the audit covers their WCAG part only.
-- Mark scanner limitations: text over images and gradients isn't contrast-checked (`contrast_not_measured`), and inline links in sentences are exempt from target size.
+- Mark scanner limitations: text over images and gradients isn't contrast-checked (`contrast_not_measured`), and inline links in sentences are exempt from target size. It can't see a background that is a separate element behind the text, so look at a screenshot of an example before you report a contrast failure.
 - Note in the report that each fact's source distinguishes scanner counts from your visual review.
